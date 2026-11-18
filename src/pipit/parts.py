@@ -1,5 +1,4 @@
 """Helpers for Pipit's page: compression simulation, aspect ratio specs, and format data."""
-import json
 
 ICONS = {
     'viewfinder': '<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M192,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,192,64Z"/></svg>',
@@ -11,95 +10,12 @@ ICONS = {
     'arrow': '<svg class="arrow" viewBox="0 0 48 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2.2,7H43.8M40.8,2.5L45.8,7M40.8,11.5L45.8,7"/></svg>',
 }
 
-# The simulation presets for the hero compressor console
-PRESETS = [
-    {
-        'id': 'kb20',
-        'targetKb': 20,
-        'label': '20 KB',
-        'key': 'preset_20kb',
-        'chipKey': 'chip_visa',
-        'actualKb': 19.4,
-        'dimensions': '720 × 540 px',
-        'ratio': '4:3',
-        'reduction': '-99.4%',
-        'autoDownscale': True,
-        'format': 'JPEG',
-    },
-    {
-        'id': 'kb50',
-        'targetKb': 50,
-        'label': '50 KB',
-        'key': 'preset_50kb',
-        'chipKey': 'chip_exam',
-        'actualKb': 48.7,
-        'dimensions': '1024 × 768 px',
-        'ratio': '4:3',
-        'reduction': '-98.6%',
-        'autoDownscale': True,
-        'format': 'JPEG',
-    },
-    {
-        'id': 'kb100',
-        'targetKb': 100,
-        'label': '100 KB',
-        'key': 'preset_100kb',
-        'chipKey': 'chip_portal',
-        'actualKb': 96.5,
-        'dimensions': '1600 × 1200 px',
-        'ratio': '4:3',
-        'reduction': '-97.3%',
-        'autoDownscale': True,
-        'format': 'JPEG',
-    },
-    {
-        'id': 'kb200',
-        'targetKb': 200,
-        'label': '200 KB',
-        'key': 'preset_200kb',
-        'chipKey': 'chip_web',
-        'actualKb': 192.0,
-        'dimensions': '2048 × 1536 px',
-        'ratio': '4:3',
-        'reduction': '-94.6%',
-        'autoDownscale': False,
-        'format': 'JPEG',
-    },
-    {
-        'id': 'orig',
-        'targetKb': 0,
-        'label': '3.5 MB',
-        'key': 'preset_orig',
-        'chipKey': 'chip_orig',
-        'actualKb': 3584.0,
-        'dimensions': '4096 × 3072 px',
-        'ratio': '4:3',
-        'reduction': 'Original',
-        'autoDownscale': False,
-        'format': 'JPEG',
-    },
-]
-
-
 def presets_html(text):
-    """Render the preset buttons for Pipit's hero console."""
     buttons = []
-    for i, p in enumerate(PRESETS):
-        name = p['label']
-        checked = ' checked' if i == 1 else ''   # default to 50 KB
-        buttons.append(f'''          <label class="preset-btn">
-            <input type="radio" name="pipit_preset" value="{p['id']}"{checked}>
-            <span>{name}</span>
+    for limit in (20, 50, 100, 200):
+        checked = ' checked' if limit == 50 else ''
+        buttons.append(f'''<label class="preset-btn">
+            <input type="radio" name="pipit_preset" value="{limit}"{checked}>
+            <span>{limit} KB</span>
           </label>''')
     return '\n'.join(buttons)
-
-
-def presets_json(text):
-    """Serialize the preset scenarios for client-side JS."""
-    data = []
-    for p in PRESETS:
-        item = dict(p)
-        item['chipText'] = text[p['chipKey']]
-        item['note'] = text[f"{p['id']}_note"]
-        data.append(item)
-    return json.dumps(data, ensure_ascii=False)

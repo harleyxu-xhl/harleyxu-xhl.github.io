@@ -23,8 +23,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/angora.css">
+  <link rel="stylesheet" href="{{site_css}}">
+  <link rel="stylesheet" href="{{app_css}}">
   <script>document.documentElement.classList.add("js");</script>
 {{redirect}}
   <script type="application/ld+json">
@@ -70,10 +70,10 @@
           </div>
         </div>
 
-        <div class="angora-console" id="angoraConsole" data-groups="{{groups_json|attr}}">
+        <div class="angora-console" id="angoraConsole">
           <div class="console-topbar">
             <span class="console-title">{{console_title}}</span>
-            <span class="console-summary-chip" id="summaryChip">+287.4 MB {{stat_reclaimable}}</span>
+            <span class="console-summary-chip">{{available_total}}</span>
           </div>
 
           <div class="dup-groups-box">
@@ -83,11 +83,11 @@
           <dl class="angora-stats-grid">
             <div class="stat-box">
               <dt>{{stat_reclaimable}}</dt>
-              <dd class="highlight" id="reclaimVal">287.4 MB</dd>
+              <dd class="highlight" id="reclaimVal" aria-live="polite">0 MB</dd>
             </div>
             <div class="stat-box">
               <dt>{{stat_preserved}}</dt>
-              <dd>{{stat_preserved_val}}</dd>
+              <dd id="keepVal">{{file_count}}</dd>
             </div>
             <div class="stat-box">
               <dt>{{stat_groups}}</dt>
@@ -219,50 +219,25 @@
     (() => {
       // Live duplicate checkbox calculation & safety guard
       const consoleEl = document.getElementById("angoraConsole");
-      const summaryChip = document.getElementById("summaryChip");
-      const reclaimVal = document.getElementById("reclaimVal");
-      const checkboxes = [...consoleEl.querySelectorAll(".dup-check")];
-
+      const boxes = [...consoleEl.querySelectorAll(".dup-check")];
       function updateCalculator() {
-        let totalMb = 0;
-        const groups = {};
-
-        checkboxes.forEach((cb) => {
-          const grp = cb.dataset.group;
-          if (!groups[grp]) groups[grp] = [];
-          groups[grp].push(cb);
-        });
-
-        // Safety enforcement: If user tries to check ALL copies in a group, uncheck the last one
-        for (const grp in groups) {
-          const allChecked = groups[grp].every((cb) => cb.checked);
-          if (allChecked) {
-            // Keep at least one unchecked (preserved)
-            groups[grp][0].checked = false;
+        let selected = 0;
+        let total = 0;
+        for (const box of boxes) {
+          if (box.disabled) continue;
+          const badge = box.closest(".dup-copy-row").querySelector(".dup-badge");
+          badge.className = box.checked ? "dup-badge badge-remove" : "dup-badge badge-keep";
+          badge.textContent = box.checked ? {{badge_remove|json}} : {{badge_keep|json}};
+          if (box.checked) {
+            total += Number(box.dataset.mb);
+            selected++;
           }
         }
-
-        checkboxes.forEach((cb) => {
-          const row = cb.closest(".dup-copy-row");
-          const badge = row.querySelector(".dup-badge");
-          if (cb.checked) {
-            totalMb += parseFloat(cb.dataset.mb);
-            badge.className = "dup-badge badge-remove";
-            badge.textContent = "{{badge_remove}}";
-          } else {
-            badge.className = "dup-badge badge-keep";
-            badge.textContent = "{{badge_keep}}";
-          }
-        });
-
-        const formatted = totalMb.toFixed(1) + " MB";
-        reclaimVal.textContent = formatted;
-        summaryChip.textContent = `+${formatted} {{stat_reclaimable}}`;
+        document.getElementById("reclaimVal").textContent = (selected ? total.toFixed(1) : "0") + " MB";
+        document.getElementById("keepVal").textContent = boxes.length - selected;
       }
-
-      checkboxes.forEach((cb) => {
-        cb.addEventListener("change", updateCalculator);
-      });
+      consoleEl.addEventListener("change", updateCalculator);
+      updateCalculator();
     })();
   </script>
   <script>{{menu_script}}</script>

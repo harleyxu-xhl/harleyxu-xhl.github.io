@@ -1,5 +1,4 @@
 """Helpers for Somna's page: sleep efficiency gauge, bedtime presets, and CBT-I data."""
-import json
 import math
 
 ICONS = {
@@ -12,54 +11,40 @@ ICONS = {
     'pause': '<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>',
 }
 
-# The 3 interactive scenarios for the hero console
-PRESETS = [
-    {
-        'id': 'insomnia',
-        'key': 'preset_insomnia',
-        'bedtime': '22:30',
-        'latency': 60,
-        'wakings': 75,
-        'wakeTime': '07:00',
-        'timeInBedMin': 510,     # 8h 30m
-        'asleepMin': 375,        # 6h 15m
-        'efficiency': 74,
-        'targetMet': False,
-        'tier': 'low',
-        'window': '00:00 – 07:00',
-        'sleepWindowDuration': '7h 00m',
-    },
-    {
-        'id': 'broken',
-        'key': 'preset_broken',
-        'bedtime': '23:00',
-        'latency': 25,
-        'wakings': 120,
-        'wakeTime': '07:30',
-        'timeInBedMin': 510,     # 8h 30m
-        'asleepMin': 365,        # 6h 05m
-        'efficiency': 71,
-        'targetMet': False,
-        'tier': 'low',
-        'window': '00:30 – 07:00',
-        'sleepWindowDuration': '6h 30m',
-    },
-    {
-        'id': 'week4',
-        'key': 'preset_week4',
-        'bedtime': '23:45',
-        'latency': 15,
-        'wakings': 20,
-        'wakeTime': '07:00',
-        'timeInBedMin': 435,     # 7h 15m
-        'asleepMin': 400,        # 6h 40m
-        'efficiency': 92,
-        'targetMet': True,
-        'tier': 'optimal',
-        'window': '23:30 – 07:00',
-        'sleepWindowDuration': '7h 30m',
-    },
+# Minutes in chronological order, starting awake and alternating with sleep.
+NIGHTS = [
+    ('insomnia', '22:30', [60, 185, 45, 100, 30, 90]),
+    ('broken', '23:00', [25, 80, 30, 90, 35, 70, 25, 65, 30, 60]),
+    ('week4', '23:45', [15, 195, 20, 205]),
 ]
+
+
+def scenarios(text):
+    nights = []
+    for key, start, segments in NIGHTS:
+        total = sum(segments)
+        asleep = sum(segments[1::2])
+        efficiency = round(100 * asleep / total)
+        hours, minutes = map(int, start.split(':'))
+        end = (hours * 60 + minutes + total) % 1440
+        def duration(minutes):
+            return text['hours_mins'].format(h=minutes // 60, m=minutes % 60)
+        nights.append({
+            'id': key, 'window': f'{start} – {end // 60:02}:{end % 60:02}',
+            'efficiency': efficiency, 'tier': 'optimal' if efficiency >= 85 else 'low',
+            'statusLabel': text['optimal_label' if efficiency >= 85 else 'low_label'],
+            'asleepFormatted': duration(asleep), 'awakeFormatted': duration(total - asleep),
+            'diagnosis': text['night_summary'].format(latency=segments[0], count=len(segments)//2-1,
+                                                      awake=sum(segments[2::2])),
+            'prescription': text[f'{key}_prescription'],
+            'segments': segments,
+        })
+    return nights
+
+
+def timeline_html(segments):
+    return ''.join(f'<span class="timeline-seg-{("awake", "asleep")[i % 2]}" style="flex:{m}"></span>'
+                   for i, m in enumerate(segments))
 
 
 def efficiency_ring_svg(efficiency=74, size=240, stroke=14):
@@ -91,26 +76,11 @@ def efficiency_ring_svg(efficiency=74, size=240, stroke=14):
 def presets_html(text):
     """Render the 3 preset radio buttons for Somna's hero console."""
     buttons = []
-    for i, p in enumerate(PRESETS):
-        name = text[p['key']]
+    for i, p in enumerate(NIGHTS):
+        name = text['preset_' + p[0]]
         checked = ' checked' if i == 0 else ''
         buttons.append(f'''          <label class="preset-btn">
-            <input type="radio" name="somna_preset" value="{p['id']}"{checked}>
+            <input type="radio" name="somna_preset" value="{p[0]}"{checked}>
             <span>{name}</span>
           </label>''')
     return '\n'.join(buttons)
-
-
-def presets_json(text):
-    """Serialize the preset scenarios for client-side JS."""
-    data = []
-    for p in PRESETS:
-        item = dict(p)
-        item['name'] = text[p['key']]
-        item['diagnosis'] = text[f"{p['id']}_diagnosis"]
-        item['prescription'] = text[f"{p['id']}_prescription"]
-        item['statusLabel'] = text['optimal_label'] if p['targetMet'] else text['low_label']
-        item['asleepFormatted'] = text['hours_mins'].format(h=p['asleepMin'] // 60, m=p['asleepMin'] % 60)
-        item['awakeFormatted'] = text['hours_mins'].format(h=(p['timeInBedMin'] - p['asleepMin']) // 60, m=(p['timeInBedMin'] - p['asleepMin']) % 60)
-        data.append(item)
-    return json.dumps(data, ensure_ascii=False)

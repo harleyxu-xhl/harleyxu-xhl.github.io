@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/angora.css">
+  <link rel="stylesheet" href="/assets/site.css?v=a5d838363c02">
+  <link rel="stylesheet" href="/assets/angora.css?v=5de385c0944d">
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
@@ -80,10 +80,10 @@
           </div>
         </div>
 
-        <div class="angora-console" id="angoraConsole" data-groups="[{&quot;id&quot;: &quot;grp1&quot;, &quot;file&quot;: &quot;VID_20250705_172210.mp4&quot;, &quot;type&quot;: &quot;video&quot;, &quot;sizeMb&quot;: 209.4, &quot;tagKey&quot;: &quot;grp1_tag&quot;, &quot;copies&quot;: [{&quot;path&quot;: &quot;/DCIM/Camera/VID_20250705_172210.mp4&quot;, &quot;date&quot;: &quot;2025/07/05&quot;, &quot;action&quot;: &quot;keep&quot;, &quot;defaultRemove&quot;: false}, {&quot;path&quot;: &quot;/Download/VID_20250705_172210.mp4&quot;, &quot;date&quot;: &quot;2025/07/06&quot;, &quot;action&quot;: &quot;remove&quot;, &quot;defaultRemove&quot;: true}], &quot;reclaimMb&quot;: 209.4, &quot;tag&quot;: &quot;4K 旅行视频&quot;}, {&quot;id&quot;: &quot;grp2&quot;, &quot;file&quot;: &quot;IMG_20260812_0945_RAW.dng&quot;, &quot;type&quot;: &quot;photo&quot;, &quot;sizeMb&quot;: 49.4, &quot;tagKey&quot;: &quot;grp2_tag&quot;, &quot;copies&quot;: [{&quot;path&quot;: &quot;/DCIM/Camera/IMG_20260812_0945_RAW.dng&quot;, &quot;date&quot;: &quot;2026/08/12&quot;, &quot;action&quot;: &quot;keep&quot;, &quot;defaultRemove&quot;: false}, {&quot;path&quot;: &quot;/Pictures/WhatsApp/IMG_20260812_0945_RAW.dng&quot;, &quot;date&quot;: &quot;2026/08/12&quot;, &quot;action&quot;: &quot;remove&quot;, &quot;defaultRemove&quot;: true}], &quot;reclaimMb&quot;: 49.4, &quot;tag&quot;: &quot;连拍 RAW 照片&quot;}, {&quot;id&quot;: &quot;grp3&quot;, &quot;file&quot;: &quot;Q3_Financial_Audit_Report.pdf&quot;, &quot;type&quot;: &quot;doc&quot;, &quot;sizeMb&quot;: 28.6, &quot;tagKey&quot;: &quot;grp3_tag&quot;, &quot;copies&quot;: [{&quot;path&quot;: &quot;/Documents/Q3_Financial_Audit_Report.pdf&quot;, &quot;date&quot;: &quot;2026/09/01&quot;, &quot;action&quot;: &quot;keep&quot;, &quot;defaultRemove&quot;: false}, {&quot;path&quot;: &quot;/Download/Telegram/Q3_Financial_Audit_Report(1).pdf&quot;, &quot;date&quot;: &quot;2026/09/02&quot;, &quot;action&quot;: &quot;remove&quot;, &quot;defaultRemove&quot;: true}], &quot;reclaimMb&quot;: 28.6, &quot;tag&quot;: &quot;办公文档资料&quot;}]">
+        <div class="angora-console" id="angoraConsole">
           <div class="console-topbar">
-            <span class="console-title">重复文件去重与存储诊断工作台</span>
-            <span class="console-summary-chip" id="summaryChip">+287.4 MB 预计释放空间</span>
+            <span class="console-title">选择要清理的副本</span>
+            <span class="console-summary-chip">可选副本共 287.4 MB</span>
           </div>
 
           <div class="dup-groups-box">
@@ -98,22 +98,22 @@
           <ul class="dup-copies-list">
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp1" data-mb="209.4">
+                <input type="checkbox" class="dup-check" data-mb="209.4" disabled>
                 <span class="dup-path">/DCIM/Camera/VID_20250705_172210.mp4</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2025/07/05</span>
-                <span class="dup-badge badge-keep">保留原件</span>
+                <span class="dup-badge badge-keep">受保护副本</span>
               </div>
             </li>
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp1" data-mb="209.4" checked>
+                <input type="checkbox" class="dup-check" data-mb="209.4">
                 <span class="dup-path">/Download/VID_20250705_172210.mp4</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2025/07/06</span>
-                <span class="dup-badge badge-remove">可移除</span>
+                <span class="dup-badge badge-keep">保留</span>
               </div>
             </li>
           </ul>
@@ -129,22 +129,22 @@
           <ul class="dup-copies-list">
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp2" data-mb="49.4">
+                <input type="checkbox" class="dup-check" data-mb="49.4" disabled>
                 <span class="dup-path">/DCIM/Camera/IMG_20260812_0945_RAW.dng</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2026/08/12</span>
-                <span class="dup-badge badge-keep">保留原件</span>
+                <span class="dup-badge badge-keep">受保护副本</span>
               </div>
             </li>
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp2" data-mb="49.4" checked>
+                <input type="checkbox" class="dup-check" data-mb="49.4">
                 <span class="dup-path">/Pictures/WhatsApp/IMG_20260812_0945_RAW.dng</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2026/08/12</span>
-                <span class="dup-badge badge-remove">可移除</span>
+                <span class="dup-badge badge-keep">保留</span>
               </div>
             </li>
           </ul>
@@ -160,22 +160,22 @@
           <ul class="dup-copies-list">
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp3" data-mb="28.6">
+                <input type="checkbox" class="dup-check" data-mb="28.6" disabled>
                 <span class="dup-path">/Documents/Q3_Financial_Audit_Report.pdf</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2026/09/01</span>
-                <span class="dup-badge badge-keep">保留原件</span>
+                <span class="dup-badge badge-keep">受保护副本</span>
               </div>
             </li>
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp3" data-mb="28.6" checked>
+                <input type="checkbox" class="dup-check" data-mb="28.6">
                 <span class="dup-path">/Download/Telegram/Q3_Financial_Audit_Report(1).pdf</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2026/09/02</span>
-                <span class="dup-badge badge-remove">可移除</span>
+                <span class="dup-badge badge-keep">保留</span>
               </div>
             </li>
           </ul>
@@ -184,20 +184,20 @@
 
           <dl class="angora-stats-grid">
             <div class="stat-box">
-              <dt>预计释放空间</dt>
-              <dd class="highlight" id="reclaimVal">287.4 MB</dd>
+              <dt>已选大小</dt>
+              <dd class="highlight" id="reclaimVal" aria-live="polite">0 MB</dd>
             </div>
             <div class="stat-box">
-              <dt>安全保障承诺</dt>
-              <dd>每组至少保留一份</dd>
+              <dt>保留文件数</dt>
+              <dd id="keepVal">6</dd>
             </div>
             <div class="stat-box">
               <dt>已验证重复组</dt>
-              <dd>3 组重复文件</dd>
+              <dd>3 组</dd>
             </div>
           </dl>
 
-          <p class="fine">依据 Angora 保守安全边界规则动态模拟。勾选或取消勾选副本，释放空间实时联动；算法严格禁止误勾选全部副本。</p>
+          <p class="fine">勾选副本即可预览清理结果。示例共有六个文件，每组有一份受保护，始终保留。</p>
         </div>
       </div>
     </section>
@@ -216,7 +216,7 @@
         <figure class="shot">
           <div class="shot-frame"><img src="/assets/img/angora/zh/scan-results.webp" width="720" height="1563" loading="lazy" alt="Angora 扫描结果界面展示透明的可清理存储分布"></div>
           <h3>清理之前，先看哪些值得清理</h3>
-          <p>清晰列出可清理的各类候选空间。未经你的确认，任何个人文件均不会自动勾选。</p>
+          <p>在确认清理前，逐项检查扫描发现的文件及其勾选状态。</p>
         </figure>
         <figure class="shot">
           <div class="shot-frame"><img src="/assets/img/angora/zh/large-files.webp" width="720" height="1563" loading="lazy" alt="Angora 大文件排查界面按文件体积与修改时间排序"></div>
@@ -231,7 +231,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="storage-title">看清手机空间到底被什么占满。</h2>
-          <p>拒绝数字造假。每个文件绝不重复计算，真实呈现手机存储占用全貌。</p>
+          <p>以 128 GB 容量为例。重复副本已经计入各自所属的文件类别。</p>
         </div>
 
         <div class="storage-bar-card">
@@ -247,21 +247,21 @@
             <div class="legend-item"><span class="legend-dot" style="background:#c084fc"></span><span>已安装应用（22.4 GB）</span></div>
             <div class="legend-item"><span class="legend-dot" style="background:#94a3b8"></span><span>系统与数据（12.1 GB）</span></div>
             <div class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span><span>音频与文档（6.5 GB）</span></div>
-            <div class="legend-item"><span class="legend-dot" style="background:var(--brand)"></span><span>可释放重复文件（3.8 GB）</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--brand)"></span><span>可用空间（38.8 GB）</span></div>
           </div>
         </div>
 
         <div class="facts-grid">
           <div class="fact-card">
             <h3>真实统计，拒绝虚标</h3>
-            <p>杜绝劣质清理软件将同一缓存重复计算 3 次以虚标“已清理 10 GB”的行径，Angora 严格如实呈现字节数。</p>
+            <p>两份完全相同的 50 MB 文件合计占用 100 MB。保留一份后，最多可清理 50 MB。</p>
           </div>
           <div class="fact-card">
             <h3>透明权限，知情同意</h3>
-            <p>Angora 清晰告诉你扫描了哪些目录、跳过了哪些系统保护区，以及哪些地方需要你明确授权。</p>
+            <p>可查看扫描范围，并授权访问希望纳入扫描的其他文件夹。</p>
           </div>
           <div class="fact-card">
-            <h3>本地历史，操作可逆</h3>
+            <h3>清理历史</h3>
             <p>每次清理都在手机本地生成审计凭据。只要系统回收站仍保留该文件，随时可以撤销恢复。</p>
           </div>
         </div>
@@ -271,16 +271,16 @@
     <section class="tools-section wrap" aria-labelledby="tools-title">
       <div class="section-head">
         <h2 id="tools-title">从容打理，主动掌握存储动态。</h2>
-        <p>深度洞察存储走向的高阶工具，无需后台常驻耗电。</p>
+        <p>对比扫描记录，再决定哪些内容需要整理。</p>
       </div>
       <div class="tools-grid">
         <div class="tool-item-card">
           <h3>存储空间变动洞察</h3>
-          <p>直观掌握过去 7 天和 30 天哪些应用在异常膨胀，在手机空间告急前提前排查隐形臃肿。</p>
+          <p>对比本机扫描记录，查看哪些类别占用变大，以及哪些文件可能与变化有关。</p>
         </div>
         <div class="tool-item-card">
           <h3>不常用应用排查</h3>
-          <p>开启使用情况授权后，快速找出超过 30 天未运行的冗余应用，通过系统原生界面安全卸载。</p>
+          <p>授予使用情况访问权限后，可以查看很少打开的应用。卸载时由 Android 请求确认。</p>
         </div>
         <div class="tool-item-card">
           <h3>安全媒体无损压缩</h3>
@@ -360,50 +360,25 @@
     (() => {
       // Live duplicate checkbox calculation & safety guard
       const consoleEl = document.getElementById("angoraConsole");
-      const summaryChip = document.getElementById("summaryChip");
-      const reclaimVal = document.getElementById("reclaimVal");
-      const checkboxes = [...consoleEl.querySelectorAll(".dup-check")];
-
+      const boxes = [...consoleEl.querySelectorAll(".dup-check")];
       function updateCalculator() {
-        let totalMb = 0;
-        const groups = {};
-
-        checkboxes.forEach((cb) => {
-          const grp = cb.dataset.group;
-          if (!groups[grp]) groups[grp] = [];
-          groups[grp].push(cb);
-        });
-
-        // Safety enforcement: If user tries to check ALL copies in a group, uncheck the last one
-        for (const grp in groups) {
-          const allChecked = groups[grp].every((cb) => cb.checked);
-          if (allChecked) {
-            // Keep at least one unchecked (preserved)
-            groups[grp][0].checked = false;
+        let selected = 0;
+        let total = 0;
+        for (const box of boxes) {
+          if (box.disabled) continue;
+          const badge = box.closest(".dup-copy-row").querySelector(".dup-badge");
+          badge.className = box.checked ? "dup-badge badge-remove" : "dup-badge badge-keep";
+          badge.textContent = box.checked ? "已选清理" : "保留";
+          if (box.checked) {
+            total += Number(box.dataset.mb);
+            selected++;
           }
         }
-
-        checkboxes.forEach((cb) => {
-          const row = cb.closest(".dup-copy-row");
-          const badge = row.querySelector(".dup-badge");
-          if (cb.checked) {
-            totalMb += parseFloat(cb.dataset.mb);
-            badge.className = "dup-badge badge-remove";
-            badge.textContent = "可移除";
-          } else {
-            badge.className = "dup-badge badge-keep";
-            badge.textContent = "保留原件";
-          }
-        });
-
-        const formatted = totalMb.toFixed(1) + " MB";
-        reclaimVal.textContent = formatted;
-        summaryChip.textContent = `+${formatted} 预计释放空间`;
+        document.getElementById("reclaimVal").textContent = (selected ? total.toFixed(1) : "0") + " MB";
+        document.getElementById("keepVal").textContent = boxes.length - selected;
       }
-
-      checkboxes.forEach((cb) => {
-        cb.addEventListener("change", updateCalculator);
-      });
+      consoleEl.addEventListener("change", updateCalculator);
+      updateCalculator();
     })();
   </script>
   <script>    (() => {
