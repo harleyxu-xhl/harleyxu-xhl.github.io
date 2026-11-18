@@ -53,7 +53,7 @@
 .angora-stage .stage-in {
   display: grid;
   gap: 48px;
-  padding-block: clamp(24px, 4.2vw, 64px) clamp(56px, 7vw, 104px);
+  padding-block: var(--hero-top-space) clamp(56px, 7vw, 104px);
 }
 
 .angora-stage h1 {
@@ -64,7 +64,7 @@
   .angora-stage .stage-in {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
     column-gap: clamp(48px, 6vw, 112px);
-    align-items: center;
+    align-items: start;
   }
 }
 
@@ -189,9 +189,7 @@
   font-family: monospace;
   font-size: 0.75rem;
   color: var(--ink-2);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .dup-meta {
@@ -281,11 +279,11 @@
   background: rgb(255 255 255 / 0.08);
   margin-bottom: 20px;
 }
-.seg-photos { width: 52%; background: #60a5fa; }
-.seg-apps { width: 24%; background: #c084fc; }
-.seg-system { width: 13%; background: #94a3b8; }
-.seg-docs { width: 7%; background: #38bdf8; }
-.seg-free { width: 4%; background: var(--brand); }
+.seg-photos { flex: 48.2; background: #60a5fa; }
+.seg-apps { flex: 22.4; background: #c084fc; }
+.seg-system { flex: 12.1; background: #94a3b8; }
+.seg-docs { flex: 6.5; background: #38bdf8; }
+.seg-free { flex: 38.8; background: var(--brand); }
 
 .storage-legend {
   display: flex;
@@ -342,3 +340,8 @@
 
 /* Honest section dashes */
 .angora .nots li::before { background: var(--brand); }
+
+@media (max-width: 680px) {
+  .dup-copy-row { flex-direction: column; align-items: stretch; }
+  .dup-meta { padding-inline-start: 26px; flex-wrap: wrap; }
+}

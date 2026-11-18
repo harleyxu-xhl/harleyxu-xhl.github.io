@@ -51,7 +51,7 @@
 .pipit-stage .stage-in {
   display: grid;
   gap: 48px;
-  padding-block: clamp(24px, 4.2vw, 64px) clamp(56px, 7vw, 104px);
+  padding-block: var(--hero-top-space) clamp(56px, 7vw, 104px);
 }
 
 .pipit-stage h1 {
@@ -62,7 +62,7 @@
   .pipit-stage .stage-in {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
     column-gap: clamp(48px, 6vw, 112px);
-    align-items: center;
+    align-items: start;
   }
 }
 
@@ -130,11 +130,12 @@
   border: 1px solid rgb(142 221 184 / 0.2);
 }
 .viewfinder-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: filter 0.3s, transform 0.3s;
 }
 /* Viewfinder Corner Overlays */
 .vf-corner {
@@ -220,6 +221,7 @@
   border: 1px solid rgb(255 255 255 / 0.08);
   transition: all 0.25s var(--ease-out);
 }
+.preset-btn input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 3px; }
 .preset-btn input:checked ~ span {
   background: rgb(142 221 184 / 0.2);
   color: var(--ink);
@@ -350,28 +352,27 @@
   margin-bottom: 20px;
   overflow: hidden;
 }
-.spec-inner-photo {
-  height: 80%;
-  background: var(--surface-alt);
-  border: 2px dashed var(--brand);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--brand);
-  transition: all 0.3s;
+.spec-canvas {
+  height: 86%;
+  aspect-ratio: var(--ratio);
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  background: #e4ede8;
+  outline: 1px solid var(--brand);
 }
-.spec-badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  background: rgb(142 221 184 / 0.15);
-  color: var(--brand);
-  margin-bottom: 12px;
+.spec-inner-photo {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  display: block;
+  transition: transform 280ms ease-in-out;
+}
+.specs-grid[data-mode="crop"] .spec-inner-photo {
+  /* Scale the 1032 × 773 sample until its height fills the target canvas. */
+  transform: scale(calc(1032 / 773 / var(--ratio)));
 }
 .spec-card h3 {
   font-size: 1.25rem;

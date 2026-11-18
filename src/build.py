@@ -24,6 +24,7 @@ Edit the sources and rebuild; never edit the generated pages by hand. Screens an
 src/render_screens.py and src/render_og.py (Cooldown) and src/wattlab/render_screens.py and
 src/wattlab/render_og.py (Wattlab).
 """
+import hashlib
 import html
 import json
 import re
@@ -264,6 +265,12 @@ def alternates(app):
     return '\n'.join(links)
 
 
+def stylesheet(name):
+    relative = f'assets/{name}.css'
+    digest = hashlib.sha256((SITE / relative).read_bytes()).hexdigest()[:12]
+    return f'/{relative}?v={digest}'
+
+
 def shared(app, code, text, medium):
     """Slots every template has. `text` is the site's text in this language (src/i18n) plus the page's own."""
     lang, _, og_locale, name, _, _ = LANGS[code]
@@ -271,6 +278,8 @@ def shared(app, code, text, medium):
     badge = '/assets/img/google-play-badge.png' if code == 'en' else f'/assets/img/{code}/google-play-badge.png'
     return {
         'html_lang': lang,
+        'site_css': stylesheet('site'),
+        'app_css': stylesheet(app) if app != 'cooldown' else '',
         'og_locale': og_locale,
         'lang_name': name,
         'url': ORIGIN + path(app, code),
@@ -398,7 +407,8 @@ def build_somna(site):
     for code in codes:
         text = own[code]
         img = '/assets/img/somna/' if code == 'en' else f'/assets/img/somna/{code}/'
-        first_preset = somna_parts.PRESETS[0]
+        nights = somna_parts.scenarios(text)
+        first_preset = nights[0]
         values = {
             **{k: site[code][k] for k in ('skip', 'language', 'more_title')},
             **flatten(text),
@@ -408,7 +418,10 @@ def build_somna(site):
             'play_hero': play('somna', 'somna', 'hero'),
             'play_pro': play('somna', 'somna', 'pro'),
             'presets_buttons': somna_parts.presets_html(text),
-            'presets_json': somna_parts.presets_json(text),
+            'presets_json': json.dumps(nights, ensure_ascii=False),
+            **first_preset,
+            'efficiency': str(first_preset['efficiency']),
+            'night_segments': somna_parts.timeline_html(first_preset['segments']),
             'gauge_svg': somna_parts.efficiency_ring_svg(first_preset['efficiency'], 200, 14),
             'icon_play': somna_parts.ICONS['play'],
             'icon_pause': somna_parts.ICONS['pause'],
@@ -432,13 +445,15 @@ def build_pipit(site):
             'play_hero': play('pipit', 'pipit', 'hero'),
             'play_pro': play('pipit', 'pipit', 'pro'),
             'presets_buttons': pipit_parts.presets_html(text),
-            'presets_json': pipit_parts.presets_json(text),
+            'sample_bytes': str((SITE / 'assets/img/pipit/sample-photo.webp').stat().st_size),
         }
         write('pipit', code, fill(template, values, f'pipit {code}'))
 
 
 def build_angora(site):
     template = (SRC / 'angora/page.html').read_text()
+    groups = angora_parts.GROUPS
+    available_mb = sum(g['sizeMb'] for g in groups for copy in g['copies'] if copy['action'] == 'remove')
     codes = PAGES['angora']['langs']
     own = load(SRC / 'angora/i18n', codes, lists=('nots',))
     for code in codes:
@@ -453,7 +468,9 @@ def build_angora(site):
             'play_hero': play('angora', 'angora', 'hero'),
             'play_pro': play('angora', 'angora', 'pro'),
             'groups_html': angora_parts.groups_html(text),
-            'groups_json': angora_parts.groups_json(text),
+            'available_total': text['available_total'].format(mb=f'{available_mb:.1f}'),
+            'file_count': str(sum(len(g['copies']) for g in groups)),
+            'stat_groups_val': text['stat_groups_val'].format(count=len(groups)),
         }
         write('angora', code, fill(template, values, f'angora {code}'))
 

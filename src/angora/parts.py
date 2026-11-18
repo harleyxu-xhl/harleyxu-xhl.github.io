@@ -1,5 +1,4 @@
 """Helpers for Angora's page: duplicate groups simulation, storage breakdown, and icons."""
-import json
 
 ICONS = {
     'files': '<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,200H40V88H184Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"/></svg>',
@@ -18,10 +17,9 @@ GROUPS = [
         'sizeMb': 209.4,
         'tagKey': 'grp1_tag',
         'copies': [
-            {'path': '/DCIM/Camera/VID_20250705_172210.mp4', 'date': '2025/07/05', 'action': 'keep', 'defaultRemove': False},
-            {'path': '/Download/VID_20250705_172210.mp4', 'date': '2025/07/06', 'action': 'remove', 'defaultRemove': True},
+            {'path': '/DCIM/Camera/VID_20250705_172210.mp4', 'date': '2025/07/05', 'action': 'keep'},
+            {'path': '/Download/VID_20250705_172210.mp4', 'date': '2025/07/06', 'action': 'remove'},
         ],
-        'reclaimMb': 209.4,
     },
     {
         'id': 'grp2',
@@ -30,10 +28,9 @@ GROUPS = [
         'sizeMb': 49.4,
         'tagKey': 'grp2_tag',
         'copies': [
-            {'path': '/DCIM/Camera/IMG_20260812_0945_RAW.dng', 'date': '2026/08/12', 'action': 'keep', 'defaultRemove': False},
-            {'path': '/Pictures/WhatsApp/IMG_20260812_0945_RAW.dng', 'date': '2026/08/12', 'action': 'remove', 'defaultRemove': True},
+            {'path': '/DCIM/Camera/IMG_20260812_0945_RAW.dng', 'date': '2026/08/12', 'action': 'keep'},
+            {'path': '/Pictures/WhatsApp/IMG_20260812_0945_RAW.dng', 'date': '2026/08/12', 'action': 'remove'},
         ],
-        'reclaimMb': 49.4,
     },
     {
         'id': 'grp3',
@@ -42,10 +39,9 @@ GROUPS = [
         'sizeMb': 28.6,
         'tagKey': 'grp3_tag',
         'copies': [
-            {'path': '/Documents/Q3_Financial_Audit_Report.pdf', 'date': '2026/09/01', 'action': 'keep', 'defaultRemove': False},
-            {'path': '/Download/Telegram/Q3_Financial_Audit_Report(1).pdf', 'date': '2026/09/02', 'action': 'remove', 'defaultRemove': True},
+            {'path': '/Documents/Q3_Financial_Audit_Report.pdf', 'date': '2026/09/01', 'action': 'keep'},
+            {'path': '/Download/Telegram/Q3_Financial_Audit_Report(1).pdf', 'date': '2026/09/02', 'action': 'remove'},
         ],
-        'reclaimMb': 28.6,
     },
 ]
 
@@ -56,18 +52,18 @@ def groups_html(text):
     for g in GROUPS:
         tag = text[g['tagKey']]
         rows = []
-        for i, c in enumerate(g['copies']):
-            checked = ' checked' if c['defaultRemove'] else ''
-            badge = text['badge_remove'] if c['defaultRemove'] else text['badge_keep']
-            badge_class = 'badge-remove' if c['defaultRemove'] else 'badge-keep'
+        for c in g['copies']:
+            retained = c['action'] == 'keep'
+            disabled = ' disabled' if retained else ''
+            badge = text['badge_protected'] if retained else text['badge_keep']
             rows.append(f'''            <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="{g['id']}" data-mb="{g['sizeMb']}"{checked}>
+                <input type="checkbox" class="dup-check" data-mb="{g['sizeMb']}"{disabled}>
                 <span class="dup-path">{c['path']}</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">{c['date']}</span>
-                <span class="dup-badge {badge_class}">{badge}</span>
+                <span class="dup-badge badge-keep">{badge}</span>
               </div>
             </li>''')
         rows_str = '\n'.join(rows)
@@ -84,13 +80,3 @@ def groups_html(text):
           </ul>
         </div>''')
     return '\n'.join(cards)
-
-
-def groups_json(text):
-    """JSON serialization for client-side live calculator."""
-    data = []
-    for g in GROUPS:
-        item = dict(g)
-        item['tag'] = text[g['tagKey']]
-        data.append(item)
-    return json.dumps(data, ensure_ascii=False)

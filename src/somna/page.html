@@ -23,8 +23,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/somna.css">
+  <link rel="stylesheet" href="{{site_css}}">
+  <link rel="stylesheet" href="{{app_css}}">
   <script>document.documentElement.classList.add("js");</script>
 {{redirect}}
   <script type="application/ld+json">
@@ -84,7 +84,7 @@
             <div class="eff-ring-box">
               {{gauge_svg}}
               <div class="eff-center">
-                <span class="eff-val" id="effNum">74<span class="eff-unit">%</span></span>
+                <span class="eff-val" id="effNum">{{efficiency}}<span class="eff-unit">%</span></span>
                 <span class="eff-label">{{efficiency_label}}</span>
               </div>
             </div>
@@ -92,22 +92,18 @@
 
           <div class="timeline-strip">
             <div class="timeline-labels">
-              <span>{{window_label}}: <b id="windowVal">00:00 – 07:00</b></span>
+              <span>{{window_label}}: <b id="windowVal">{{window}}</b></span>
               <span id="targetBadge">{{target_badge}}</span>
             </div>
-            <div class="timeline-bar" aria-hidden="true">
-              <div class="timeline-seg-awake" id="segAwake1" style="width: 14%;"></div>
-              <div class="timeline-seg-asleep" id="segAsleep" style="width: 74%;"></div>
-              <div class="timeline-seg-awake" id="segAwake2" style="width: 12%;"></div>
-            </div>
+            <div class="timeline-bar" aria-hidden="true">{{night_segments}}</div>
             <div class="timeline-legend">
-              <span><i class="legend-dot dot-asleep"></i>{{asleep_label}}: <b id="timeAsleep">6h 15m</b></span>
-              <span><i class="legend-dot dot-awake"></i>{{awake_label}}: <b id="timeAwake">2h 15m</b></span>
+              <span><i class="legend-dot dot-asleep"></i>{{asleep_label}}: <b id="timeAsleep">{{asleepFormatted}}</b></span>
+              <span><i class="legend-dot dot-awake"></i>{{awake_label}}: <b id="timeAwake">{{awakeFormatted}}</b></span>
             </div>
           </div>
 
           <div class="cbti-feedback">
-            <p class="cbti-diagnosis" id="cbtiDiagnosis">{{insomnia_diagnosis}}</p>
+            <p class="cbti-diagnosis" id="cbtiDiagnosis">{{diagnosis}}</p>
             <p class="cbti-prescription" id="cbtiPrescription">{{insomnia_prescription}}</p>
           </div>
 
@@ -149,32 +145,26 @@
         </div>
         <ul class="weeks-grid">
           <li class="week-card">
-            <span class="week-num">Week 1</span>
             <h3>{{w1_title}}</h3>
             <p>{{w1_desc}}</p>
           </li>
           <li class="week-card">
-            <span class="week-num">Week 2</span>
             <h3>{{w2_title}}</h3>
             <p>{{w2_desc}}</p>
           </li>
           <li class="week-card">
-            <span class="week-num">Week 3</span>
             <h3>{{w3_title}}</h3>
             <p>{{w3_desc}}</p>
           </li>
           <li class="week-card">
-            <span class="week-num">Week 4</span>
             <h3>{{w4_title}}</h3>
             <p>{{w4_desc}}</p>
           </li>
           <li class="week-card">
-            <span class="week-num">Week 5</span>
             <h3>{{w5_title}}</h3>
             <p>{{w5_desc}}</p>
           </li>
           <li class="week-card">
-            <span class="week-num">Week 6</span>
             <h3>{{w6_title}}</h3>
             <p>{{w6_desc}}</p>
           </li>
@@ -192,8 +182,8 @@
           <h3>{{breathe_title}}</h3>
           <p>{{breathe_desc}}</p>
           <div class="breathe-interactive">
-            <div class="breathe-disc" id="breatheDisc" aria-hidden="true">
-              <span class="breathe-state" id="breatheState">{{breathe_inhale}}</span>
+            <div class="breathe-disc" id="breatheDisc">
+              <span class="breathe-state" id="breatheState" aria-live="polite">{{breathe_ready}}</span>
             </div>
             <button type="button" class="breathe-btn" id="breatheBtn" data-start="{{breathe_start}}" data-stop="{{breathe_stop}}">{{breathe_start}}</button>
           </div>
@@ -288,12 +278,8 @@
       const timeAwake = document.getElementById("timeAwake");
       const diagnosis = document.getElementById("cbtiDiagnosis");
       const prescription = document.getElementById("cbtiPrescription");
-      const segAwake1 = document.getElementById("segAwake1");
-      const segAsleep = document.getElementById("segAsleep");
-      const segAwake2 = document.getElementById("segAwake2");
-
-      const r = 93;
-      const circ = 2 * Math.PI * r;
+      const bar = consoleEl.querySelector(".timeline-bar");
+      const circ = ringFill.getTotalLength();
 
       function updateConsole(p) {
         const offset = circ * (1 - p.efficiency / 100);
@@ -307,10 +293,12 @@
         diagnosis.textContent = p.diagnosis;
         prescription.textContent = p.prescription;
 
-        const awakePct = 100 - p.efficiency;
-        segAwake1.style.width = (awakePct * 0.55).toFixed(1) + "%";
-        segAsleep.style.width = p.efficiency + "%";
-        segAwake2.style.width = (awakePct * 0.45).toFixed(1) + "%";
+        bar.replaceChildren(...p.segments.map((minutes, i) => {
+          const segment = document.createElement("span");
+          segment.className = i % 2 ? "timeline-seg-asleep" : "timeline-seg-awake";
+          segment.style.flex = minutes;
+          return segment;
+        }));
       }
 
       consoleEl.querySelectorAll('input[name="somna_preset"]').forEach((input) => {
@@ -357,7 +345,7 @@
         } else {
           clearTimeout(breatheTimer);
           breatheDisc.className = "breathe-disc";
-          breatheState.textContent = "{{breathe_inhale}}";
+          breatheState.textContent = "{{breathe_ready}}";
           breatheBtn.textContent = breatheBtn.dataset.start;
         }
       });

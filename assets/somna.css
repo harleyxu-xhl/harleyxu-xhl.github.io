@@ -53,7 +53,7 @@
 .somna-stage .stage-in {
   display: grid;
   gap: 48px;
-  padding-block: clamp(24px, 4.2vw, 64px) clamp(56px, 7vw, 104px);
+  padding-block: var(--hero-top-space) clamp(56px, 7vw, 104px);
 }
 
 .somna-stage h1 {
@@ -64,7 +64,7 @@
   .somna-stage .stage-in {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
     column-gap: clamp(48px, 6vw, 112px);
-    align-items: center;
+    align-items: start;
   }
 }
 
@@ -130,6 +130,7 @@
   border: 1px solid rgb(255 255 255 / 0.08);
   transition: all 0.25s var(--ease-out);
 }
+.preset-btn input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 3px; }
 .preset-btn input:checked ~ span {
   background: rgb(189 178 255 / 0.18);
   color: var(--ink);
@@ -240,6 +241,8 @@
   border: 1px solid rgb(255 255 255 / 0.05);
 }
 .timeline-labels {
+  flex-wrap: wrap;
+  gap: 4px 12px;
   display: flex;
   justify-content: space-between;
   font-size: 0.8125rem;
@@ -265,6 +268,7 @@
   transition: width 0.5s var(--ease-out);
 }
 .timeline-legend {
+  flex-wrap: wrap;
   display: flex;
   gap: 18px;
   margin-top: 10px;
@@ -439,6 +443,7 @@
   box-shadow: 0 0 50px 5px rgb(189 178 255 / 0.4);
 }
 .breathe-disc.exhale {
+  transition-duration: 8s;
   transform: scale(1);
   box-shadow: 0 0 20px -5px var(--glow-color);
 }

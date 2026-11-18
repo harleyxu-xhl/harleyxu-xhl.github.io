@@ -28,7 +28,7 @@ def card(lang):
         'free': text['og_free'],
         'gauge': gauge,
         'pill': text['optimal_label'],
-        'caption': text['week4_diagnosis'],
+        'caption': parts.scenarios(text)[2]['diagnosis'],
     }
 
 

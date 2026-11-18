@@ -59,7 +59,7 @@
 .stage-in {
   display: grid;
   gap: 48px;
-  padding-block: clamp(24px, 4.2vw, 64px) clamp(56px, 7vw, 104px);
+  padding-block: var(--hero-top-space) clamp(56px, 7vw, 104px);
 }
 
 /* The question is longer than Cooldown's headline, so it is set a step smaller. */
@@ -70,7 +70,7 @@
   .stage-in {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.76fr);
     column-gap: clamp(48px, 7vw, 128px);
-    align-items: center;
+    align-items: start;
   }
   .bench { max-width: none; }
 }
@@ -96,7 +96,10 @@
 
 /* The gauge is the app's own (Gauge.kt): a half circle split where each speed tier starts, the number standing on
    the line through the arc's ends. Everything inside is sized from the gauge's width. */
-.meter { position: relative; container-type: inline-size; margin-top: 22px; }
+.meter { position: relative; container-type: inline-size; }
+@media (max-width: 899px) {
+  .meter { margin-top: 22px; }
+}
 .gauge { display: block; width: 100%; height: auto; overflow: visible; }
 .gauge-fill { stroke: var(--tier); transition: stroke 0.3s; }
 

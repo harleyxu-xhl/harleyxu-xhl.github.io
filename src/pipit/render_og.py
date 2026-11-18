@@ -20,9 +20,9 @@ def card(lang):
         'tagline': text['tagline'],
         'h1': text['h1'],
         'free': text['og_free'],
-        'pill': text['chip_exam'],
-        'metrics': '3.5 MB → 48.7 KB (-98.6%)',
-        'caption': text['kb50_note'],
+        'pill': text['stat_target'],
+        'metrics': 'JPEG ≤ 50 KB',
+        'caption': text['screens_sub'],
     }
 
 

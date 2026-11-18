@@ -21,7 +21,7 @@ def card(lang):
         'h1': text['h1'],
         'free': text['og_free'],
         'fileReason': text['verified_reason'],
-        'badgeKeep': text['badge_keep'],
+        'badgeKeep': text['badge_protected'],
         'badgeRemove': text['badge_remove'],
         'sumLabel': text['stat_reclaimable'],
     }

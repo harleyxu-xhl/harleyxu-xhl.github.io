@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pipit: photo resizer in KB for Android</title>
-  <meta name="description" content="Pipit compresses photos and signatures to the exact KB target your form requires, like 20 KB, 50 KB or 100 KB. 100% on-device and private. Free on Google Play.">
+  <meta name="description" content="Resize a photo and set a JPEG file size limit in KB on Android.">
   <link rel="canonical" href="https://harleyxu-xhl.github.io/pipit/">
   <link rel="alternate" hreflang="en" href="https://harleyxu-xhl.github.io/pipit/">
   <link rel="alternate" hreflang="zh-Hans" href="https://harleyxu-xhl.github.io/pipit/zh/">
@@ -18,15 +18,15 @@
   <meta property="og:site_name" content="Pipit">
   <meta property="og:url" content="https://harleyxu-xhl.github.io/pipit/">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Pipit: compress photos to the exact KB you need">
-  <meta property="og:description" content="Hit strict file size limits like 20 KB or 50 KB without trial and error. 100% on-device image compression and resizing. Free on Google Play.">
+  <meta property="og:title" content="Pipit · Set a JPEG size limit in KB">
+  <meta property="og:description" content="Adjust dimensions and JPEG size on your phone.">
   <meta property="og:image" content="https://harleyxu-xhl.github.io/assets/img/pipit/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/pipit.css">
+  <link rel="stylesheet" href="/assets/site.css?v=a5d838363c02">
+  <link rel="stylesheet" href="/assets/pipit.css?v=663ed7644851">
   <script>document.documentElement.classList.add("js");</script>
   <script>
     (() => {
@@ -48,7 +48,7 @@
     "operatingSystem": "Android",
     "applicationCategory": "PhotographyApplication",
     "inLanguage": "en",
-    "description": "On-device photo resizer and compressor that hits exact file size targets in KB for visa, exam, and government forms.",
+    "description": "On-device photo resizing, JPEG size limits and format conversion.",
     "downloadUrl": "https://play.google.com/store/apps/details?id=com.harley.pipit",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
@@ -84,17 +84,17 @@
             <img src="/assets/img/icon-pipit.webp" width="160" height="160" alt="">
             <span><b>Pipit</b><small>Photo resizer in KB for Android</small></span>
           </p>
-          <h1 id="hero-title">Compress photos to the exact KB you need.</h1>
-          <p class="lede">Visa applications, civil service exams, and job portals demand strict file sizes like 20 KB or 50 KB. Pipit hits your exact target size on the first try without guessing, blurring, or uploading to a server.</p>
+          <h1 id="hero-title">Make a photo fit your upload limit.</h1>
+          <p class="lede">When a form asks for a photo under 50 KB, set that limit in Pipit. Check the encoded size before saving. If the limit is tight, you can allow smaller dimensions.</p>
           <div class="cta">
             <a class="play" href="https://play.google.com/store/apps/details?id=com.harley.pipit&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpipit%26utm_campaign%3Dhero"><img src="/assets/img/google-play-badge.png" width="564" height="168" alt="Get Pipit on Google Play"></a>
             <p class="fine">Free. Pro is a one-time purchase, not a subscription.</p>
           </div>
         </div>
 
-        <div class="pipit-console" id="pipitConsole" data-presets="[{&quot;id&quot;: &quot;kb20&quot;, &quot;targetKb&quot;: 20, &quot;label&quot;: &quot;20 KB&quot;, &quot;key&quot;: &quot;preset_20kb&quot;, &quot;chipKey&quot;: &quot;chip_visa&quot;, &quot;actualKb&quot;: 19.4, &quot;dimensions&quot;: &quot;720 × 540 px&quot;, &quot;ratio&quot;: &quot;4:3&quot;, &quot;reduction&quot;: &quot;-99.4%&quot;, &quot;autoDownscale&quot;: true, &quot;format&quot;: &quot;JPEG&quot;, &quot;chipText&quot;: &quot;Passport / Schengen Visa (&lt;20 KB)&quot;, &quot;note&quot;: &quot;Binary search compression: Dimensions automatically scaled to 720 × 540 px to guarantee staying under 20 KB while preserving facial clarity.&quot;}, {&quot;id&quot;: &quot;kb50&quot;, &quot;targetKb&quot;: 50, &quot;label&quot;: &quot;50 KB&quot;, &quot;key&quot;: &quot;preset_50kb&quot;, &quot;chipKey&quot;: &quot;chip_exam&quot;, &quot;actualKb&quot;: 48.7, &quot;dimensions&quot;: &quot;1024 × 768 px&quot;, &quot;ratio&quot;: &quot;4:3&quot;, &quot;reduction&quot;: &quot;-98.6%&quot;, &quot;autoDownscale&quot;: true, &quot;format&quot;: &quot;JPEG&quot;, &quot;chipText&quot;: &quot;Civil Service / Exam Form (&lt;50 KB)&quot;, &quot;note&quot;: &quot;Exact target hit: 48.7 KB is safely below the 50 KB ceiling. Sharp edges, clean contrast, and readable text for official submissions.&quot;}, {&quot;id&quot;: &quot;kb100&quot;, &quot;targetKb&quot;: 100, &quot;label&quot;: &quot;100 KB&quot;, &quot;key&quot;: &quot;preset_100kb&quot;, &quot;chipKey&quot;: &quot;chip_portal&quot;, &quot;actualKb&quot;: 96.5, &quot;dimensions&quot;: &quot;1600 × 1200 px&quot;, &quot;ratio&quot;: &quot;4:3&quot;, &quot;reduction&quot;: &quot;-97.3%&quot;, &quot;autoDownscale&quot;: true, &quot;format&quot;: &quot;JPEG&quot;, &quot;chipText&quot;: &quot;State Job Portals (&lt;100 KB)&quot;, &quot;note&quot;: &quot;High-resolution output: 1600 × 1200 px at 96.5 KB. Rich details for job portals, identity documents, and academic uploads.&quot;}, {&quot;id&quot;: &quot;kb200&quot;, &quot;targetKb&quot;: 200, &quot;label&quot;: &quot;200 KB&quot;, &quot;key&quot;: &quot;preset_200kb&quot;, &quot;chipKey&quot;: &quot;chip_web&quot;, &quot;actualKb&quot;: 192.0, &quot;dimensions&quot;: &quot;2048 × 1536 px&quot;, &quot;ratio&quot;: &quot;4:3&quot;, &quot;reduction&quot;: &quot;-94.6%&quot;, &quot;autoDownscale&quot;: false, &quot;format&quot;: &quot;JPEG&quot;, &quot;chipText&quot;: &quot;Web &amp; Email Uploads (&lt;200 KB)&quot;, &quot;note&quot;: &quot;Retains 2048 × 1536 px resolution with 94.6% size reduction. Balanced high-fidelity compression for online forms.&quot;}, {&quot;id&quot;: &quot;orig&quot;, &quot;targetKb&quot;: 0, &quot;label&quot;: &quot;3.5 MB&quot;, &quot;key&quot;: &quot;preset_orig&quot;, &quot;chipKey&quot;: &quot;chip_orig&quot;, &quot;actualKb&quot;: 3584.0, &quot;dimensions&quot;: &quot;4096 × 3072 px&quot;, &quot;ratio&quot;: &quot;4:3&quot;, &quot;reduction&quot;: &quot;Original&quot;, &quot;autoDownscale&quot;: false, &quot;format&quot;: &quot;JPEG&quot;, &quot;chipText&quot;: &quot;Camera Source Photo&quot;, &quot;note&quot;: &quot;Original uncompressed camera photograph: 4096 × 3072 px, 3.5 MB file size. Far too large for government and exam upload systems.&quot;}]">
+        <div class="pipit-console" id="pipitConsole" data-bytes="176724">
           <div class="console-topbar">
-            <span class="console-title">Interactive KB Compressor Console</span>
+            <span class="console-title">Try a JPEG size limit</span>
             <div class="compare-toggle">
               <button type="button" class="compare-btn active" id="btnResult">Result</button>
               <button type="button" class="compare-btn" id="btnOrig">Original</button>
@@ -102,38 +102,34 @@
           </div>
 
           <div class="viewfinder-frame">
-            <img class="viewfinder-img" id="vfImg" src="/assets/img/pipit/sample-photo.webp" alt="Sample photograph">
+            <img class="viewfinder-img" id="vfImg" src="/assets/img/pipit/sample-photo.webp" alt="Sample photo for comparing image compression">
             <div class="vf-corner vf-tl" aria-hidden="true"></div>
             <div class="vf-corner vf-tr" aria-hidden="true"></div>
             <div class="vf-corner vf-bl" aria-hidden="true"></div>
             <div class="vf-corner vf-br" aria-hidden="true"></div>
-            <div class="vf-hud-top" id="hudChip">Civil Service / Exam Form (<50 KB)</div>
+            <div class="vf-hud-top" id="hudChip">Result</div>
             <div class="vf-hud-bottom">
-              <span id="hudDims">1024 × 768 px</span>
-              <span id="hudFormat">JPEG · Target: &lt; 50 KB</span>
+              <span id="hudDims">—</span>
+              <span id="hudFormat">—</span>
             </div>
           </div>
 
           <div class="preset-chips">
-          <label class="preset-btn">
-            <input type="radio" name="pipit_preset" value="kb20">
+<label class="preset-btn">
+            <input type="radio" name="pipit_preset" value="20">
             <span>20 KB</span>
           </label>
-          <label class="preset-btn">
-            <input type="radio" name="pipit_preset" value="kb50" checked>
+<label class="preset-btn">
+            <input type="radio" name="pipit_preset" value="50" checked>
             <span>50 KB</span>
           </label>
-          <label class="preset-btn">
-            <input type="radio" name="pipit_preset" value="kb100">
+<label class="preset-btn">
+            <input type="radio" name="pipit_preset" value="100">
             <span>100 KB</span>
           </label>
-          <label class="preset-btn">
-            <input type="radio" name="pipit_preset" value="kb200">
+<label class="preset-btn">
+            <input type="radio" name="pipit_preset" value="200">
             <span>200 KB</span>
-          </label>
-          <label class="preset-btn">
-            <input type="radio" name="pipit_preset" value="orig">
-            <span>3.5 MB</span>
           </label>
           </div>
 
@@ -142,33 +138,33 @@
               <span>Target Size: <b id="sliderVal">50 KB</b></span>
               <span>10 KB – 500 KB</span>
             </div>
-            <input type="range" class="kb-slider" id="kbSlider" min="10" max="500" value="50" step="5">
+            <input type="range" class="kb-slider" id="kbSlider" aria-label="Target Size" min="10" max="500" value="50" step="5">
           </div>
 
           <dl class="stats-grid">
             <div class="stat-item">
               <dt>Target Size</dt>
-              <dd id="statTargetVal">&lt; 50 KB</dd>
+              <dd id="statTargetVal">≤ 50 KB</dd>
             </div>
             <div class="stat-item">
-              <dt>Output Size</dt>
-              <dd class="highlight" id="statActualVal">48.7 KB</dd>
+              <dt>File size</dt>
+              <dd class="highlight" id="statActualVal">—</dd>
             </div>
             <div class="stat-item">
               <dt>Dimensions</dt>
-              <dd id="statDimsVal">1024 × 768</dd>
+              <dd id="statDimsVal">—</dd>
             </div>
             <div class="stat-item">
-              <dt>Reduction</dt>
-              <dd class="highlight" id="statReductVal">-98.6%</dd>
+              <dt>Size change</dt>
+              <dd class="highlight" id="statReductVal">—</dd>
             </div>
           </dl>
 
           <div class="console-note-card">
-            <p id="consoleNoteText">Exact target hit: 48.7 KB is safely below the 50 KB ceiling. Sharp edges, clean contrast, and readable text for official submissions.</p>
+            <p id="consoleNoteText">The preview is the encoded JPEG. Its size is checked before display.</p>
           </div>
 
-          <p class="fine">Simulated using Pipit's on-device binary compression engine. Switch between Result and Original to inspect image crispness.</p>
+          <p class="fine">This browser demo adjusts JPEG quality and can reduce dimensions to fit. The Android app lets you choose whether to allow downscaling.</p>
         </div>
       </div>
     </section>
@@ -176,13 +172,13 @@
     <section class="screens wrap" aria-labelledby="screens-title">
       <div class="section-head">
         <h2 id="screens-title">Built for strict upload forms and everyday photos.</h2>
-        <p>From 3.5 MB down to exact kilobytes, without guesswork or server uploads.</p>
+        <p>Set a limit, choose dimensions and check the saved result.</p>
       </div>
       <div class="shots">
         <figure class="shot">
           <div class="shot-frame"><img src="/assets/img/pipit/result.webp" width="720" height="1526" loading="lazy" alt="Pipit result screen showing file size reduction from 3.5 MB to 153 KB"></div>
-          <h3>Target Hit in Milliseconds</h3>
-          <p>From 3.5 MB down to 153 KB. Pipit's binary search engine calculates the exact compression curve to hit your target under the limit.</p>
+          <h3>Check the output size</h3>
+          <p>The result screen shows the saved dimensions and file size.</p>
         </figure>
         <figure class="shot">
           <div class="shot-frame"><img src="/assets/img/pipit/kb-limit.webp" width="720" height="1520" loading="lazy" alt="Pipit max file size screen with quick chips for 20 KB, 50 KB, 100 KB, and 200 KB"></div>
@@ -201,8 +197,8 @@
     <section class="specs-section" aria-labelledby="specs-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="specs-title">Official passport, visa, and exam standards.</h2>
-          <p>Never worry about photo rejections due to wrong dimensions, improper aspect ratios, or distorted scaling.</p>
+          <h2 id="specs-title">One photo, three canvas shapes</h2>
+          <p>Switch modes to compare the framing. For an application, use the pixel dimensions specified on its form.</p>
         </div>
 
         <div class="canvas-mode-bar">
@@ -213,30 +209,33 @@
         <ul class="specs-grid">
           <li class="spec-card">
             <div class="spec-ratio-box" aria-hidden="true">
-              <div class="spec-inner-photo" id="specBox1" style="aspect-ratio: 35 / 45; width: auto; height: 85%;">200 × 230</div>
+              <div class="spec-canvas" style="--ratio: calc(7 / 9)">
+                <img class="spec-inner-photo" src="/assets/img/pipit/sample-photo.webp" loading="lazy" alt="">
+              </div>
             </div>
-            <span class="spec-badge">Biometric</span>
-            <h3>Passport & Visa</h3>
-            <p class="spec-metric">35 × 45 mm (200 × 230 px)</p>
-            <p>Standard dimension required for Schengen, US, and UK visa applications and biometric passports.</p>
+            <h3>Portrait canvas</h3>
+            <p class="spec-metric">350 × 450 px · 7:9</p>
+            <p>Padding keeps the full width of the scene visible.</p>
           </li>
           <li class="spec-card">
             <div class="spec-ratio-box" aria-hidden="true">
-              <div class="spec-inner-photo" id="specBox2" style="aspect-ratio: 3 / 4; width: auto; height: 85%;">300 × 400</div>
+              <div class="spec-canvas" style="--ratio: calc(3 / 4)">
+                <img class="spec-inner-photo" src="/assets/img/pipit/sample-photo.webp" loading="lazy" alt="">
+              </div>
             </div>
-            <span class="spec-badge">National Standard</span>
-            <h3>Civil Service & Exams</h3>
-            <p class="spec-metric">1-Inch (295 × 413 px) & 2-Inch (413 × 626 px)</p>
-            <p>Strict pixel standards for civil service registrations, professional certifications, and student exams.</p>
+            <h3>Three-quarter portrait</h3>
+            <p class="spec-metric">300 × 400 px · 3:4</p>
+            <p>Center cropping trims the sides to fill the frame.</p>
           </li>
           <li class="spec-card">
             <div class="spec-ratio-box" aria-hidden="true">
-              <div class="spec-inner-photo" id="specBox3" style="aspect-ratio: 1 / 1; width: auto; height: 85%;">1080 × 1080</div>
+              <div class="spec-canvas" style="--ratio: calc(1 / 1)">
+                <img class="spec-inner-photo" src="/assets/img/pipit/sample-photo.webp" loading="lazy" alt="">
+              </div>
             </div>
-            <span class="spec-badge">Digital</span>
-            <h3>Square & Web Portals</h3>
-            <p class="spec-metric">1:1 (1080 × 1080 px) & 16:9 (1920 × 1080 px)</p>
-            <p>Clean aspect ratios for profile avatars, resume attachments, and digital employment verification.</p>
+            <h3>Square avatar</h3>
+            <p class="spec-metric">1080 × 1080 px · 1:1</p>
+            <p>Compare the edges before exporting a square image.</p>
           </li>
         </ul>
       </div>
@@ -245,7 +244,7 @@
     <section class="formats-section wrap" aria-labelledby="format-title">
       <div class="section-head">
         <h2 id="format-title">Convert formats & batch up to 100 images.</h2>
-        <p>Process single images with surgery-like precision, or crunch entire photo batches in seconds.</p>
+        <p>Choose a format for one image or apply the same settings to a batch.</p>
       </div>
 
       <div class="formats-grid">
@@ -259,20 +258,20 @@
         </div>
         <div class="format-card">
           <h3>WebP (Lossy & Lossless)</h3>
-          <p>Next-generation image format. Achieves up to 30% smaller file sizes than JPEG at identical visual quality.</p>
+          <p>Choose lossy WebP for adjustable quality or lossless WebP to preserve pixel detail.</p>
         </div>
       </div>
 
       <div class="batch-wide-card">
         <div class="batch-copy">
           <h3>Batch Processing (Pipit Pro)</h3>
-          <p>Process up to 100 photos in a single queue. Apply unified KB limits, resizing rules, and format conversions in seconds.</p>
+          <p>Queue up to 100 images and process them in order with the same settings.</p>
         </div>
         <div class="batch-matrix-box">
           <div class="matrix-grid" id="batchMatrix" aria-hidden="true"></div>
           <div class="matrix-status">
-            <span id="batchCount">Processed 100 / 100 images · 2.1s elapsed</span>
-            <span>⚡ 60 FPS</span>
+            <span>Example queue · <b id="batchCount">0 / 100</b></span>
+
           </div>
         </div>
       </div>
@@ -287,11 +286,11 @@
           <li>No watermarks added to your images, ever.</li>
           <li>No monthly subscription traps. Pro is a one-time purchase.</li>
         </ul>
-        <p>All compression, cropping, and format conversions happen 100% on your device using Android's native hardware-accelerated Canvas and Bitmap pipelines. Completely offline, zero network exposure.</p>
+        <p>Pipit processes image pixels locally with Android Bitmap and Canvas.</p>
       </div>
       <div class="pro">
         <h3>Single-image resizing and KB compression are free.</h3>
-        <p>Pipit Pro is an optional one-time purchase, not a subscription. It removes ads, unlocks batch processing for up to 100 images, and lets you save up to 20 custom presets for repeated form submissions.</p>
+        <p>A one-time Pro purchase removes ads and unlocks batch processing for up to 100 images and storage for up to 20 presets.</p>
         <a class="play" href="https://play.google.com/store/apps/details?id=com.harley.pipit&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dpipit%26utm_campaign%3Dpro"><img src="/assets/img/google-play-badge.png" width="564" height="168" loading="lazy" alt="Get Pipit on Google Play"></a>
       </div>
     </section>
@@ -349,126 +348,131 @@
     (() => {
       // 1. Interactive Compressor Console
       const consoleEl = document.getElementById("pipitConsole");
-      const presets = JSON.parse(consoleEl.dataset.presets);
-      const vfImg = document.getElementById("vfImg");
-      const hudChip = document.getElementById("hudChip");
-      const hudDims = document.getElementById("hudDims");
-      const hudFormat = document.getElementById("hudFormat");
-      const sliderVal = document.getElementById("sliderVal");
-      const kbSlider = document.getElementById("kbSlider");
-      const statTarget = document.getElementById("statTargetVal");
-      const statActual = document.getElementById("statActualVal");
-      const statDims = document.getElementById("statDimsVal");
-      const statReduct = document.getElementById("statReductVal");
-      const noteText = document.getElementById("consoleNoteText");
-      const btnResult = document.getElementById("btnResult");
-      const btnOrig = document.getElementById("btnOrig");
+      const byId = id => document.getElementById(id);
+      let image = byId("vfImg");
+      const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+      const source = new Image();
+      source.src = image.src;
+      const originalBytes = Number(consoleEl.dataset.bytes);
+      const slider = byId("kbSlider");
+      const radios = [...consoleEl.querySelectorAll('input[type="radio"]')];
+      const cache = new Map();
+      let revision = 0;
+      let timer;
 
-      let currentMode = "result";
-      let activePreset = presets[1]; // default 50 KB
-
-      function renderPreset(p, isOrig) {
-        if (isOrig) {
-          vfImg.style.filter = "none";
-          vfImg.style.transform = "none";
-          hudChip.textContent = "Camera Source Photo";
-          hudDims.textContent = "4096 × 3072 px";
-          hudFormat.textContent = "JPEG · 3.5 MB";
-          statTarget.textContent = "None";
-          statActual.textContent = "3.5 MB";
-          statDims.textContent = "4096 × 3072";
-          statReduct.textContent = "Original";
-          noteText.textContent = "Original uncompressed camera photograph: 4096 × 3072 px, 3.5 MB file size. Far too large for government and exam upload systems.";
-        } else {
-          // Subtle blur / sharpness simulation based on KB
-          const blurVal = p.targetKb <= 20 ? "blur(0.4px)" : "none";
-          vfImg.style.filter = blurVal;
-          vfImg.style.transform = "none";
-          hudChip.textContent = p.chipText;
-          hudDims.textContent = p.dimensions;
-          hudFormat.textContent = `JPEG · Target: < ${p.targetKb} KB`;
-          statTarget.textContent = `< ${p.targetKb} KB`;
-          statActual.textContent = `${p.actualKb.toFixed(1)} KB`;
-          statDims.textContent = p.dimensions.replace(" px", "");
-          statReduct.textContent = p.reduction;
-          noteText.textContent = p.note;
+      // Encode the actual sample. Smaller canvases are tried only if lowering
+      // JPEG quality alone cannot fit the chosen byte limit.
+      async function encode(limit, version) {
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        let width = source.naturalWidth;
+        while (width >= 1 && version === revision) {
+          canvas.width = width;
+          canvas.height = Math.max(1, Math.round(width * source.naturalHeight / source.naturalWidth));
+          ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+          let low = 18, high = 94, best;
+          while (low <= high && version === revision) {
+            const quality = Math.floor((low + high) / 2);
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality / 100));
+            if (!blob) throw new Error("JPEG encoding failed");
+            if (blob.size <= limit * 1000) {
+              best = blob;
+              low = quality + 1;
+            } else {
+              high = quality - 1;
+            }
+          }
+          if (version !== revision) return;
+          if (best) {
+            return {src: URL.createObjectURL(best), bytes: best.size, format: "JPEG",
+                    dims: canvas.width + " × " + canvas.height};
+          }
+          width = Math.floor(width * 0.75);
         }
       }
 
-      consoleEl.querySelectorAll('input[name="pipit_preset"]').forEach((input) => {
-        input.addEventListener("change", () => {
-          const match = presets.find((p) => p.id === input.value);
-          if (match) {
-            activePreset = match;
-            if (match.targetKb > 0) kbSlider.value = match.targetKb;
-            sliderVal.textContent = match.targetKb > 0 ? `${match.targetKb} KB` : "None";
-            btnResult.classList.add("active");
-            btnOrig.classList.remove("active");
-            currentMode = "result";
-            renderPreset(match, false);
+      function render(original, delay = 0) {
+        const version = ++revision;
+        const limit = Number(slider.value);
+        clearTimeout(timer);
+        byId("sliderVal").textContent = limit + " KB";
+        radios.forEach(radio => radio.checked = Number(radio.value) === limit);
+        for (const [id, selected] of [["btnOrig", original], ["btnResult", !original]]) {
+          byId(id).classList.toggle("active", selected);
+          byId(id).setAttribute("aria-pressed", selected);
+        }
+        timer = setTimeout(async () => {
+          try {
+            await source.decode();
+            if (version !== revision) return;
+            let file = cache.get(limit);
+            if (original) {
+              file = {src: source.src, bytes: originalBytes, format: "WebP",
+                      dims: source.naturalWidth + " × " + source.naturalHeight};
+            } else if (!file) {
+              file = await encode(limit, version);
+              if (version !== revision) return;
+              cache.set(limit, file);
+            }
+            if (image.src !== file.src) {
+              const next = new Image();
+              next.className = image.className;
+              next.alt = image.alt;
+              next.src = file.src;
+              await next.decode();
+              if (version !== revision) return;
+
+              const previous = image;
+              previous.removeAttribute("id");
+              previous.alt = "";
+              next.id = "vfImg";
+              previous.after(next);
+              image = next;
+              if (motion.matches) {
+                const fade = next.animate([{opacity: 0}, {opacity: 1}],
+                  {duration: 220, easing: "ease-out"});
+                fade.finished.finally(() => previous.remove());
+              } else {
+                previous.remove();
+              }
+            }
+            byId("hudChip").textContent = original ? "Original" : "Result";
+            byId("statTargetVal").textContent = original ? "—" : "≤ " + limit + " KB";
+            const kb = (file.bytes / 1000).toFixed(1) + " KB";
+            byId("hudFormat").textContent = file.format + " · " + kb;
+            byId("hudDims").textContent = file.dims + " px";
+            byId("statActualVal").textContent = kb;
+            byId("statDimsVal").textContent = file.dims;
+            const delta = (file.bytes / originalBytes - 1) * 100;
+            byId("statReductVal").textContent = original ? "—" : (delta > 0 ? "+" : "") + delta.toFixed(1) + "%";
+            byId("consoleNoteText").textContent = original ? "The source for this comparison is a WebP photo." : "The preview is the encoded JPEG. Its size is checked before display.";
+          } catch (error) {
+            if (version === revision) byId("consoleNoteText").textContent = "Preview unavailable. Select a size to try again.";
           }
-        });
-      });
+        }, delay);
+      }
 
-      kbSlider.addEventListener("input", (e) => {
-        const val = parseInt(e.target.value, 10);
-        sliderVal.textContent = `${val} KB`;
-        const estActual = (val * 0.96).toFixed(1);
-        let dims = "1280 × 960";
-        if (val <= 20) dims = "720 × 540";
-        else if (val <= 50) dims = "1024 × 768";
-        else if (val <= 100) dims = "1600 × 1200";
-        else dims = "2048 × 1536";
+      radios.forEach(radio => radio.addEventListener("change", () => {
+        slider.value = radio.value;
+        render(false);
+      }));
+      slider.addEventListener("input", () => render(false, 60));
+      byId("btnResult").addEventListener("click", () => render(false));
+      byId("btnOrig").addEventListener("click", () => render(true));
+      render(false);
 
-        statTarget.textContent = `< ${val} KB`;
-        statActual.textContent = `${estActual} KB`;
-        statDims.textContent = dims;
-        statReduct.textContent = `-${(100 - (val / 3584 * 100)).toFixed(1)}%`;
-        hudDims.textContent = `${dims} px`;
-        hudFormat.textContent = `JPEG · Target: < ${val} KB`;
-        btnResult.classList.add("active");
-        btnOrig.classList.remove("active");
-        currentMode = "result";
-      });
-
-      btnResult.addEventListener("click", () => {
-        btnResult.classList.add("active");
-        btnOrig.classList.remove("active");
-        currentMode = "result";
-        renderPreset(activePreset, false);
-      });
-
-      btnOrig.addEventListener("click", () => {
-        btnOrig.classList.add("active");
-        btnResult.classList.remove("active");
-        currentMode = "orig";
-        renderPreset(activePreset, true);
-      });
-
-      // 2. Aspect Ratio & Canvas Mode Switcher
-      const btnFit = document.getElementById("btnModeFit");
-      const btnCrop = document.getElementById("btnModeCrop");
-      const specBoxes = [document.getElementById("specBox1"), document.getElementById("specBox2"), document.getElementById("specBox3")];
-
-      btnFit.addEventListener("click", () => {
-        btnFit.classList.add("active");
-        btnCrop.classList.remove("active");
-        specBoxes.forEach((b) => {
-          b.style.width = "auto";
-          b.style.height = "85%";
-          b.style.borderStyle = "dashed";
-        });
-      });
-
-      btnCrop.addEventListener("click", () => {
-        btnCrop.classList.add("active");
-        btnFit.classList.remove("active");
-        specBoxes.forEach((b) => {
-          b.style.width = "100%";
-          b.style.height = "100%";
-          b.style.borderStyle = "solid";
-        });
-      });
+      const specs = document.querySelector(".specs-grid");
+      const modes = [...document.querySelectorAll(".canvas-mode-btn")];
+      function setMode(mode) {
+        specs.dataset.mode = mode;
+        for (const button of modes) {
+          const active = button.dataset.mode === mode;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", active);
+        }
+      }
+      modes.forEach(button => button.addEventListener("click", () => setMode(button.dataset.mode)));
+      setMode("fit");
 
       // 3. Batch 100 Matrix Animation
       const matrix = document.getElementById("batchMatrix");
@@ -482,19 +486,19 @@
 
       let batchStep = 0;
       function animateBatch() {
-        if (batchStep < 100) {
-          dots[batchStep].classList.add("done");
-          batchStep++;
-          setTimeout(animateBatch, 22);
-        } else {
-          setTimeout(() => {
-            dots.forEach((d) => d.classList.remove("done"));
-            batchStep = 0;
-            animateBatch();
-          }, 2400);
-        }
+        const step = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : 1;
+        const next = Math.min(100, batchStep + step);
+        for (; batchStep < next; batchStep++) dots[batchStep].classList.add("done");
+        byId("batchCount").textContent = batchStep + " / 100";
+        if (batchStep < 100) setTimeout(animateBatch, 35);
       }
-      setTimeout(animateBatch, 800);
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          animateBatch();
+        }
+      });
+      observer.observe(matrix);
     })();
   </script>
   <script>    (() => {

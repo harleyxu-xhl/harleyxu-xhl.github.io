@@ -25,8 +25,8 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
-  <link rel="stylesheet" href="/assets/angora.css">
+  <link rel="stylesheet" href="/assets/site.css?v=a5d838363c02">
+  <link rel="stylesheet" href="/assets/angora.css?v=5de385c0944d">
   <script>document.documentElement.classList.add("js");</script>
   <script>
     (() => {
@@ -92,10 +92,10 @@
           </div>
         </div>
 
-        <div class="angora-console" id="angoraConsole" data-groups="[{&quot;id&quot;: &quot;grp1&quot;, &quot;file&quot;: &quot;VID_20250705_172210.mp4&quot;, &quot;type&quot;: &quot;video&quot;, &quot;sizeMb&quot;: 209.4, &quot;tagKey&quot;: &quot;grp1_tag&quot;, &quot;copies&quot;: [{&quot;path&quot;: &quot;/DCIM/Camera/VID_20250705_172210.mp4&quot;, &quot;date&quot;: &quot;2025/07/05&quot;, &quot;action&quot;: &quot;keep&quot;, &quot;defaultRemove&quot;: false}, {&quot;path&quot;: &quot;/Download/VID_20250705_172210.mp4&quot;, &quot;date&quot;: &quot;2025/07/06&quot;, &quot;action&quot;: &quot;remove&quot;, &quot;defaultRemove&quot;: true}], &quot;reclaimMb&quot;: 209.4, &quot;tag&quot;: &quot;4K Travel Video&quot;}, {&quot;id&quot;: &quot;grp2&quot;, &quot;file&quot;: &quot;IMG_20260812_0945_RAW.dng&quot;, &quot;type&quot;: &quot;photo&quot;, &quot;sizeMb&quot;: 49.4, &quot;tagKey&quot;: &quot;grp2_tag&quot;, &quot;copies&quot;: [{&quot;path&quot;: &quot;/DCIM/Camera/IMG_20260812_0945_RAW.dng&quot;, &quot;date&quot;: &quot;2026/08/12&quot;, &quot;action&quot;: &quot;keep&quot;, &quot;defaultRemove&quot;: false}, {&quot;path&quot;: &quot;/Pictures/WhatsApp/IMG_20260812_0945_RAW.dng&quot;, &quot;date&quot;: &quot;2026/08/12&quot;, &quot;action&quot;: &quot;remove&quot;, &quot;defaultRemove&quot;: true}], &quot;reclaimMb&quot;: 49.4, &quot;tag&quot;: &quot;Burst RAW Photo&quot;}, {&quot;id&quot;: &quot;grp3&quot;, &quot;file&quot;: &quot;Q3_Financial_Audit_Report.pdf&quot;, &quot;type&quot;: &quot;doc&quot;, &quot;sizeMb&quot;: 28.6, &quot;tagKey&quot;: &quot;grp3_tag&quot;, &quot;copies&quot;: [{&quot;path&quot;: &quot;/Documents/Q3_Financial_Audit_Report.pdf&quot;, &quot;date&quot;: &quot;2026/09/01&quot;, &quot;action&quot;: &quot;keep&quot;, &quot;defaultRemove&quot;: false}, {&quot;path&quot;: &quot;/Download/Telegram/Q3_Financial_Audit_Report(1).pdf&quot;, &quot;date&quot;: &quot;2026/09/02&quot;, &quot;action&quot;: &quot;remove&quot;, &quot;defaultRemove&quot;: true}], &quot;reclaimMb&quot;: 28.6, &quot;tag&quot;: &quot;Work Document&quot;}]">
+        <div class="angora-console" id="angoraConsole">
           <div class="console-topbar">
-            <span class="console-title">Duplicate File Deduplicator & Audit Console</span>
-            <span class="console-summary-chip" id="summaryChip">+287.4 MB Reclaimable Storage</span>
+            <span class="console-title">Review duplicate copies</span>
+            <span class="console-summary-chip">287.4 MB available to select</span>
           </div>
 
           <div class="dup-groups-box">
@@ -110,22 +110,22 @@
           <ul class="dup-copies-list">
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp1" data-mb="209.4">
+                <input type="checkbox" class="dup-check" data-mb="209.4" disabled>
                 <span class="dup-path">/DCIM/Camera/VID_20250705_172210.mp4</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2025/07/05</span>
-                <span class="dup-badge badge-keep">Keep Original</span>
+                <span class="dup-badge badge-keep">Protected copy</span>
               </div>
             </li>
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp1" data-mb="209.4" checked>
+                <input type="checkbox" class="dup-check" data-mb="209.4">
                 <span class="dup-path">/Download/VID_20250705_172210.mp4</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2025/07/06</span>
-                <span class="dup-badge badge-remove">Removable</span>
+                <span class="dup-badge badge-keep">Keep</span>
               </div>
             </li>
           </ul>
@@ -141,22 +141,22 @@
           <ul class="dup-copies-list">
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp2" data-mb="49.4">
+                <input type="checkbox" class="dup-check" data-mb="49.4" disabled>
                 <span class="dup-path">/DCIM/Camera/IMG_20260812_0945_RAW.dng</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2026/08/12</span>
-                <span class="dup-badge badge-keep">Keep Original</span>
+                <span class="dup-badge badge-keep">Protected copy</span>
               </div>
             </li>
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp2" data-mb="49.4" checked>
+                <input type="checkbox" class="dup-check" data-mb="49.4">
                 <span class="dup-path">/Pictures/WhatsApp/IMG_20260812_0945_RAW.dng</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2026/08/12</span>
-                <span class="dup-badge badge-remove">Removable</span>
+                <span class="dup-badge badge-keep">Keep</span>
               </div>
             </li>
           </ul>
@@ -172,22 +172,22 @@
           <ul class="dup-copies-list">
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp3" data-mb="28.6">
+                <input type="checkbox" class="dup-check" data-mb="28.6" disabled>
                 <span class="dup-path">/Documents/Q3_Financial_Audit_Report.pdf</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2026/09/01</span>
-                <span class="dup-badge badge-keep">Keep Original</span>
+                <span class="dup-badge badge-keep">Protected copy</span>
               </div>
             </li>
             <li class="dup-copy-row">
               <label class="dup-row-label">
-                <input type="checkbox" class="dup-check" data-group="grp3" data-mb="28.6" checked>
+                <input type="checkbox" class="dup-check" data-mb="28.6">
                 <span class="dup-path">/Download/Telegram/Q3_Financial_Audit_Report(1).pdf</span>
               </label>
               <div class="dup-meta">
                 <span class="dup-date">2026/09/02</span>
-                <span class="dup-badge badge-remove">Removable</span>
+                <span class="dup-badge badge-keep">Keep</span>
               </div>
             </li>
           </ul>
@@ -196,12 +196,12 @@
 
           <dl class="angora-stats-grid">
             <div class="stat-box">
-              <dt>Reclaimable Storage</dt>
-              <dd class="highlight" id="reclaimVal">287.4 MB</dd>
+              <dt>Selected size</dt>
+              <dd class="highlight" id="reclaimVal" aria-live="polite">0 MB</dd>
             </div>
             <div class="stat-box">
-              <dt>Guaranteed Preserved</dt>
-              <dd>1 copy per group</dd>
+              <dt>Files kept</dt>
+              <dd id="keepVal">6</dd>
             </div>
             <div class="stat-box">
               <dt>Verified Groups</dt>
@@ -209,7 +209,7 @@
             </div>
           </dl>
 
-          <p class="fine">Simulated using Angora's conservative safety rules. Uncheck or check copies to see reclaimable space update in real time. Angora prevents accidentally selecting all copies.</p>
+          <p class="fine">Select copies to preview a cleanup. One file in each group is protected. This example uses six sample files.</p>
         </div>
       </div>
     </section>
@@ -228,7 +228,7 @@
         <figure class="shot">
           <div class="shot-frame"><img src="/assets/img/angora/scan-results.webp" width="720" height="1563" loading="lazy" alt="Angora scan results screen showing clean breakdown of reclaimable storage"></div>
           <h3>See What's Worth Cleaning</h3>
-          <p>A clean breakdown of reclaimable space. Nothing is selected automatically without your explicit review.</p>
+          <p>Review candidates and their current selection before confirming a cleanup.</p>
         </figure>
         <figure class="shot">
           <div class="shot-frame"><img src="/assets/img/angora/large-files.webp" width="720" height="1563" loading="lazy" alt="Angora large files screen sorting files by size and age"></div>
@@ -243,7 +243,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="storage-title">Know what fills your phone.</h2>
-          <p>No inflated numbers. Every file is counted once. Clear transparency into where your gigabytes actually went.</p>
+          <p>Example capacity: 128 GB. Duplicate copies already count toward the file categories below.</p>
         </div>
 
         <div class="storage-bar-card">
@@ -259,21 +259,21 @@
             <div class="legend-item"><span class="legend-dot" style="background:#c084fc"></span><span>Apps (22.4 GB)</span></div>
             <div class="legend-item"><span class="legend-dot" style="background:#94a3b8"></span><span>System & Data (12.1 GB)</span></div>
             <div class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span><span>Audio & Docs (6.5 GB)</span></div>
-            <div class="legend-item"><span class="legend-dot" style="background:var(--brand)"></span><span>Reclaimable Duplicates (3.8 GB)</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background:var(--brand)"></span><span>Free space (38.8 GB)</span></div>
           </div>
         </div>
 
         <div class="facts-grid">
           <div class="fact-card">
             <h3>Zero Double-Counting</h3>
-            <p>Unlike low-quality cleaners that count the same cache 3 times to boast '10 GB cleaned', Angora calculates truthful byte totals.</p>
+            <p>For a pair of identical 50 MB files, the pair uses 100 MB. Keeping one copy leaves 50 MB available for cleanup.</p>
           </div>
           <div class="fact-card">
             <h3>Transparent Permissions</h3>
-            <p>Angora tells you exactly which directories it scanned, which it skipped, and where it needs your explicit consent.</p>
+            <p>Check scan coverage and grant access to additional folders you want included.</p>
           </div>
           <div class="fact-card">
-            <h3>Reversible Local History</h3>
+            <h3>Cleanup history</h3>
             <p>Cleanup results are recorded in a local receipt. Restore items from the system trash whenever Android still keeps them.</p>
           </div>
         </div>
@@ -283,16 +283,16 @@
     <section class="tools-section wrap" aria-labelledby="tools-title">
       <div class="section-head">
         <h2 id="tools-title">Calm, proactive storage maintenance.</h2>
-        <p>Advanced tools for deep storage insights without background battery drain.</p>
+        <p>Review changes between scans and choose what to do next.</p>
       </div>
       <div class="tools-grid">
         <div class="tool-item-card">
           <h3>Storage Change Insights</h3>
-          <p>See what grew or shrank over 7 and 30 days. Pinpoint bloated app caches and hidden download spikes before running out of space.</p>
+          <p>Compare local scans to see which categories grew and review files that may explain the change.</p>
         </div>
         <div class="tool-item-card">
           <h3>Unused Apps Finder</h3>
-          <p>Detect user-installed apps with zero activity in 30+ days. Uninstall safely through Android's native confirmation dialog.</p>
+          <p>With usage access, review apps you rarely open. Android asks for confirmation before uninstalling.</p>
         </div>
         <div class="tool-item-card">
           <h3>Safe Media Compression</h3>
@@ -372,50 +372,25 @@
     (() => {
       // Live duplicate checkbox calculation & safety guard
       const consoleEl = document.getElementById("angoraConsole");
-      const summaryChip = document.getElementById("summaryChip");
-      const reclaimVal = document.getElementById("reclaimVal");
-      const checkboxes = [...consoleEl.querySelectorAll(".dup-check")];
-
+      const boxes = [...consoleEl.querySelectorAll(".dup-check")];
       function updateCalculator() {
-        let totalMb = 0;
-        const groups = {};
-
-        checkboxes.forEach((cb) => {
-          const grp = cb.dataset.group;
-          if (!groups[grp]) groups[grp] = [];
-          groups[grp].push(cb);
-        });
-
-        // Safety enforcement: If user tries to check ALL copies in a group, uncheck the last one
-        for (const grp in groups) {
-          const allChecked = groups[grp].every((cb) => cb.checked);
-          if (allChecked) {
-            // Keep at least one unchecked (preserved)
-            groups[grp][0].checked = false;
+        let selected = 0;
+        let total = 0;
+        for (const box of boxes) {
+          if (box.disabled) continue;
+          const badge = box.closest(".dup-copy-row").querySelector(".dup-badge");
+          badge.className = box.checked ? "dup-badge badge-remove" : "dup-badge badge-keep";
+          badge.textContent = box.checked ? "Selected" : "Keep";
+          if (box.checked) {
+            total += Number(box.dataset.mb);
+            selected++;
           }
         }
-
-        checkboxes.forEach((cb) => {
-          const row = cb.closest(".dup-copy-row");
-          const badge = row.querySelector(".dup-badge");
-          if (cb.checked) {
-            totalMb += parseFloat(cb.dataset.mb);
-            badge.className = "dup-badge badge-remove";
-            badge.textContent = "Removable";
-          } else {
-            badge.className = "dup-badge badge-keep";
-            badge.textContent = "Keep Original";
-          }
-        });
-
-        const formatted = totalMb.toFixed(1) + " MB";
-        reclaimVal.textContent = formatted;
-        summaryChip.textContent = `+${formatted} Reclaimable Storage`;
+        document.getElementById("reclaimVal").textContent = (selected ? total.toFixed(1) : "0") + " MB";
+        document.getElementById("keepVal").textContent = boxes.length - selected;
       }
-
-      checkboxes.forEach((cb) => {
-        cb.addEventListener("change", updateCalculator);
-      });
+      consoleEl.addEventListener("change", updateCalculator);
+      updateCalculator();
     })();
   </script>
   <script>    (() => {
