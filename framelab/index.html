@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Download the SPAKE2 source and replacement build materials for FrameLab.">
+  <meta name="description" content="FrameLab open-source licenses and privacy policy.">
   <link rel="canonical" href="https://harleyxu-xhl.github.io/framelab/">
-  <title>FrameLab · Open-source licenses and downloads</title>
+  <title>FrameLab · Open-source licenses</title>
   <style>
     :root {
       color-scheme: light;
@@ -23,9 +23,6 @@
     a:focus-visible { outline: 3px solid #276b53; outline-offset: 4px; }
     .summary { margin: .5rem 0 2rem; color: #435a50; }
     section { padding: clamp(1rem, 4vw, 2rem); background: #fff; border: 1px solid #dbe6e0; border-radius: 1rem; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 1.25rem 0; }
-    .download { padding: .625rem 1rem; background: #185740; color: #fff; border-radius: .5rem; font-weight: 650; text-decoration: none; }
-    .download:hover { background: #124433; }
     footer { margin-top: 1.5rem; }
   </style>
 </head>
@@ -33,21 +30,14 @@
   <main>
     <header>
       <h1>FrameLab</h1>
-      <p class="summary">Open-source licenses and downloads</p>
+      <p class="summary">Open-source licenses</p>
     </header>
 
-    <section aria-labelledby="spake2">
-      <h2 id="spake2">SPAKE2 source for FrameLab 1.3.0 (17)</h2>
-      <p>FrameLab uses SPAKE2 Android 2.2.1, licensed under GNU LGPL v3, for wireless debugging pairing.</p>
-      <p>The archive includes the SPAKE2 Java, JNI and C sources, the GPL and LGPL license texts, the corresponding FrameLab Android build source, and instructions for rebuilding FrameLab with a modified library.</p>
-
-      <div class="actions">
-        <a class="download" href="sources/1.3.0-17/FrameLab-1.3.0-17-SPAKE2-relink.zip" download>Download source archive (569 KiB)</a>
-        <a href="sources/1.3.0-17/FrameLab-1.3.0-17-SPAKE2-relink.zip.sha256">SHA-256 checksum</a>
-      </div>
-
-      <p>FrameLab permits recipients to modify the SPAKE2 library, recombine FrameLab with the modified library, and reverse engineer the combined work for debugging those library modifications. The SPAKE2 library remains subject to its accompanying license terms.</p>
-      <p lang="zh-CN">此归档对应 FrameLab 1.3.0（17），包含无线调试配对所用 SPAKE2 的源码、许可证以及替换该库后重新构建 FrameLab 的材料。</p>
+    <section aria-labelledby="licenses">
+      <h2 id="licenses">No LGPL or GPL components</h2>
+      <p>Starting with FrameLab 1.3.1 (18), wireless debugging pairing uses a built-in Apache-2.0 implementation. No LGPL or GPL components are included, and separate relinking source archives are no longer required or hosted here.</p>
+      <p>Full third-party license notices are included inside the app under Settings.</p>
+      <p lang="zh-CN">自 FrameLab 1.3.1（18）起，无线调试配对使用内置的 Apache-2.0 实现，不再包含任何 LGPL 或 GPL 组件，亦不再需要提供单独的源码重链接归档。完整第三方许可声明可在应用内“设置”中查看。</p>
     </section>
 
     <footer><a href="privacy.html">Privacy Policy</a></footer>
