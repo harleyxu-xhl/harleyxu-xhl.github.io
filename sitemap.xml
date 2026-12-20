@@ -178,6 +178,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://harleyxu-xhl.github.io/wattlab/"/>
   </url>
   <url>
+    <loc>https://harleyxu-xhl.github.io/framelab/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harleyxu-xhl.github.io/framelab/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://harleyxu-xhl.github.io/framelab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harleyxu-xhl.github.io/framelab/"/>
+  </url>
+  <url>
+    <loc>https://harleyxu-xhl.github.io/framelab/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://harleyxu-xhl.github.io/framelab/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://harleyxu-xhl.github.io/framelab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://harleyxu-xhl.github.io/framelab/"/>
+  </url>
+  <url>
     <loc>https://harleyxu-xhl.github.io/somna/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://harleyxu-xhl.github.io/somna/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://harleyxu-xhl.github.io/somna/zh/"/>

@@ -70,6 +70,7 @@
  "pro_body": "Pro est un achat unique, pas un abonnement. Il supprime les publicités et ajoute les tendances de température, des signaux détaillés du risque de chaleur, un seuil d’alerte personnalisé, des thèmes de couleur et des widgets transparents.",
  "more_title": "Autres applications",
  "get_it": "Disponible sur Google Play",
+ "closed_testing": "En test fermé",
  "angora": {
   "kind": "Détecteur de fichiers en double",
   "what": "Trouvez les fichiers en double et volumineux, voyez ce qui remplit votre stockage et libérez de l’espace en toute sécurité : rien n’est supprimé sans votre confirmation."
@@ -85,6 +86,10 @@
  "wattlab": {
   "kind": "Test de vitesse de charge",
   "what": "Voyez les watts réels qui entrent dans votre batterie, découvrez pourquoi une charge est lente et classez vos chargeurs et câbles."
+ },
+ "framelab": {
+  "kind": "Moniteur FPS pour jeux",
+  "what": "Suivez les vrais FPS, la température de la batterie et la puissance nette en superposition, sans root ni PC."
  },
  "privacy": "Confidentialité",
  "trademark": "Google Play et le logo Google Play sont des marques de Google LLC."

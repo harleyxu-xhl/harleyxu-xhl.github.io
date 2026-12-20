@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hans" class="framelab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FrameLab：Android 游戏帧率监测与 FPS 悬浮窗</title>
+  <meta name="description" content="FrameLab 免 Root 免电脑，在悬浮窗中实时显示游戏真实 FPS、电池温度与整机净功率，局后回看曲线并对比画质。Google Play 封闭测试中。">
+  <link rel="canonical" href="https://harleyxu-xhl.github.io/framelab/zh/">
+  <link rel="alternate" hreflang="en" href="https://harleyxu-xhl.github.io/framelab/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://harleyxu-xhl.github.io/framelab/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://harleyxu-xhl.github.io/framelab/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#101617">
+  <link rel="icon" href="/assets/img/framelab/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/assets/img/framelab/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/img/framelab/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FrameLab">
+  <meta property="og:url" content="https://harleyxu-xhl.github.io/framelab/zh/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="FrameLab：免 Root 查看游戏真实帧率">
+  <meta property="og:description" content="实时 FPS 悬浮窗、电池温度、整机净功率与画质对比。免 Root，免电脑。">
+  <meta property="og:image" content="https://harleyxu-xhl.github.io/assets/img/framelab/zh/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=6ecd0acd36b8">
+  <link rel="stylesheet" href="/assets/framelab.css?v=bc54d51aca8e">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FrameLab: FPS Meter & Monitor",
+    "operatingSystem": "Android",
+    "applicationCategory": "UtilitiesApplication",
+    "inLanguage": "zh-Hans",
+    "description": "免 Root 免电脑的 Android 游戏帧率监测与 FPS 悬浮窗，支持电池温度、整机净功率和画质对比。",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.harley.framelab",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="top wrap dark">
+    <nav class="apps-nav" aria-label="应用">
+      <a href="/zh/">Cooldown</a>
+      <a href="/wattlab/zh/">Wattlab</a>
+      <a href="#framelab" aria-current="page">FrameLab</a>
+      <a href="/somna/zh/">Somna</a>
+      <a href="/pipit/zh/">Pipit</a>
+      <a href="/angora/zh/">Angora</a>
+    </nav>
+    <div class="top-end">
+      <details class="lang-menu">
+        <summary aria-label="语言: 简体中文"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.62,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"/></svg><span>简体中文</span></summary>
+        <ul>
+          <li><a href="/framelab/" hreflang="en" lang="en" data-lang="en">English</a></li>
+          <li><a href="/framelab/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="stage dark" id="framelab" aria-labelledby="hero-title">
+      <div class="stage-in wrap">
+        <div class="hero-copy">
+          <p class="app-id">
+            <img src="/assets/img/icon-framelab.webp" width="160" height="160" alt="">
+            <span><b>FrameLab</b><small>Android 游戏帧率监测</small></span>
+          </p>
+          <h1 id="hero-title"><span class="nowrap">免 Root，</span><span class="nowrap">看游戏真实帧率。</span></h1>
+          <p class="lede">FrameLab 在悬浮窗中实时显示 FPS、电池温度和整机净功率，并在局后并排对比两档画质，看清哪一档在后半局依然稳得住。</p>
+          <div class="cta">
+            <p class="beta-pill"><i class="beta-dot" aria-hidden="true"></i><span>Google Play 封闭测试中</span></p>
+            <p class="fine">免费。Pro 为一次性买断，不是订阅。需要 Android 11 或更高版本。</p>
+          </div>
+        </div>
+
+        <div class="bench" id="bench" data-state="ok" data-scenarios="[{&quot;id&quot;: &quot;med&quot;, &quot;mode&quot;: &quot;precise&quot;, &quot;fps&quot;: &quot;62&quot;, &quot;prefix&quot;: &quot;&quot;, &quot;unit&quot;: &quot;FPS&quot;, &quot;temp&quot;: &quot;37.7°C&quot;, &quot;power&quot;: &quot;−4.2 W&quot;, &quot;badge_key&quot;: &quot;badge_precise&quot;, &quot;note_key&quot;: &quot;note_med&quot;, &quot;state&quot;: &quot;ok&quot;, &quot;series&quot;: [63, 64, 62, 63, 61, 62, 63, 62, 61, 62, 62, 61, 63, 62, 61, 62, 62, 62], &quot;label&quot;: &quot;中画质 · 60 帧目标&quot;, &quot;badge&quot;: &quot;精准 · 帧呈现时间&quot;, &quot;note&quot;: &quot;稳定在 62 FPS 左右，电池温升和放电功率都更温和。&quot;, &quot;said&quot;: &quot;中画质 · 60 帧目标：62 FPS，37.7°C，−4.2 W。稳定在 62 FPS 左右，电池温升和放电功率都更温和。&quot;, &quot;spark&quot;: &quot;&lt;svg class=\&quot;spark\&quot; viewBox=\&quot;0 0 64 20\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;line x1=\&quot;0\&quot; y1=\&quot;13.2\&quot; x2=\&quot;64\&quot; y2=\&quot;13.2\&quot; stroke=\&quot;currentColor\&quot; stroke-opacity=\&quot;0.32\&quot; stroke-width=\&quot;1\&quot; stroke-dasharray=\&quot;2.5 2.5\&quot;/&gt;&lt;path d=\&quot;M0.0,8.4 L3.8,6.8 L7.5,10.0 L11.3,8.4 L15.1,11.6 L18.8,10.0 L22.6,8.4 L26.4,10.0 L30.1,11.6 L33.9,10.0 L37.6,10.0 L41.4,11.6 L45.2,8.4 L48.9,10.0 L52.7,11.6 L56.5,10.0 L60.2,10.0 L64.0,10.0\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;high&quot;, &quot;mode&quot;: &quot;precise&quot;, &quot;fps&quot;: &quot;55&quot;, &quot;prefix&quot;: &quot;&quot;, &quot;unit&quot;: &quot;FPS&quot;, &quot;temp&quot;: &quot;41.4°C&quot;, &quot;power&quot;: &quot;−5.8 W&quot;, &quot;badge_key&quot;: &quot;badge_precise&quot;, &quot;note_key&quot;: &quot;note_high&quot;, &quot;state&quot;: &quot;warm&quot;, &quot;series&quot;: [62, 61, 60, 59, 58, 57, 56, 56, 55, 54, 55, 54, 55, 53, 54, 55, 54, 55], &quot;label&quot;: &quot;高画质 · 60 帧目标&quot;, &quot;badge&quot;: &quot;精准 · 帧呈现时间&quot;, &quot;note&quot;: &quot;开局接近 60 FPS，随着电池升温，后程掉到 55 FPS 附近。&quot;, &quot;said&quot;: &quot;高画质 · 60 帧目标：55 FPS，41.4°C，−5.8 W。开局接近 60 FPS，随着电池升温，后程掉到 55 FPS 附近。&quot;, &quot;spark&quot;: &quot;&lt;svg class=\&quot;spark\&quot; viewBox=\&quot;0 0 64 20\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;line x1=\&quot;0\&quot; y1=\&quot;7.3\&quot; x2=\&quot;64\&quot; y2=\&quot;7.3\&quot; stroke=\&quot;currentColor\&quot; stroke-opacity=\&quot;0.32\&quot; stroke-width=\&quot;1\&quot; stroke-dasharray=\&quot;2.5 2.5\&quot;/&gt;&lt;path d=\&quot;M0.0,5.2 L3.8,6.3 L7.5,7.3 L11.3,8.4 L15.1,9.5 L18.8,10.5 L22.6,11.6 L26.4,11.6 L30.1,12.7 L33.9,13.7 L37.6,12.7 L41.4,13.7 L45.2,12.7 L48.9,14.8 L52.7,13.7 L56.5,12.7 L60.2,13.7 L64.0,12.7\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot;/&gt;&lt;/svg&gt;&quot;}, {&quot;id&quot;: &quot;quick&quot;, &quot;mode&quot;: &quot;quick&quot;, &quot;fps&quot;: &quot;58&quot;, &quot;prefix&quot;: &quot;≈&quot;, &quot;unit&quot;: &quot;FPS&quot;, &quot;temp&quot;: &quot;38.2°C&quot;, &quot;power&quot;: &quot;−4.4 W&quot;, &quot;badge_key&quot;: &quot;badge_quick&quot;, &quot;note_key&quot;: &quot;note_quick&quot;, &quot;state&quot;: &quot;quick&quot;, &quot;series&quot;: null, &quot;label&quot;: &quot;快速模式 · 画面估算&quot;, &quot;badge&quot;: &quot;快速 · 画面变化估算&quot;, &quot;note&quot;: &quot;无需开发者选项，根据共享区域画面变化估算，标记 ≈ 以区分真实帧呈现时间。&quot;, &quot;said&quot;: &quot;快速模式 · 画面估算：≈58 FPS，38.2°C，−4.4 W。无需开发者选项，根据共享区域画面变化估算，标记 ≈ 以区分真实帧呈现时间。&quot;, &quot;spark&quot;: &quot;&quot;}, {&quot;id&quot;: &quot;missing&quot;, &quot;mode&quot;: &quot;precise&quot;, &quot;fps&quot;: &quot;—&quot;, &quot;prefix&quot;: &quot;&quot;, &quot;unit&quot;: &quot;FPS&quot;, &quot;temp&quot;: &quot;37.9°C&quot;, &quot;power&quot;: &quot;−2.1 W&quot;, &quot;badge_key&quot;: &quot;badge_missing&quot;, &quot;note_key&quot;: &quot;note_missing&quot;, &quot;state&quot;: &quot;missing&quot;, &quot;series&quot;: [62, 61, 62, 60, 61, 62, null, null, null, null, null, null, null, null, null, null, null, null], &quot;label&quot;: &quot;加载画面 / 暂停&quot;, &quot;badge&quot;: &quot;无新帧 · 显示 —&quot;, &quot;note&quot;: &quot;拿不到有效帧数据时直接显示“—”，绝不拿屏幕刷新率或旧数值填充。&quot;, &quot;said&quot;: &quot;加载画面 / 暂停：无读数 FPS，37.9°C，−2.1 W。拿不到有效帧数据时直接显示“—”，绝不拿屏幕刷新率或旧数值填充。&quot;, &quot;spark&quot;: &quot;&lt;svg class=\&quot;spark\&quot; viewBox=\&quot;0 0 64 20\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;line x1=\&quot;0\&quot; y1=\&quot;12.0\&quot; x2=\&quot;64\&quot; y2=\&quot;12.0\&quot; stroke=\&quot;currentColor\&quot; stroke-opacity=\&quot;0.32\&quot; stroke-width=\&quot;1\&quot; stroke-dasharray=\&quot;2.5 2.5\&quot;/&gt;&lt;path d=\&quot;M0.0,8.0 L3.8,10.0 L7.5,8.0 L11.3,12.0 L15.1,10.0 L18.8,8.0\&quot; fill=\&quot;none\&quot; stroke=\&quot;currentColor\&quot; stroke-width=\&quot;1.8\&quot; stroke-linecap=\&quot;round\&quot; stroke-linejoin=\&quot;round\&quot;/&gt;&lt;/svg&gt;&quot;}]">
+          <div class="viewport">
+            <img src="/assets/img/framelab/game-backdrop.webp" width="1280" height="720" fetchpriority="high" alt="竞速游戏画面示例，顶部叠加 FrameLab 悬浮窗，显示 FPS、折线图、电池温度和整机净功率">
+            <div class="hud" id="hud" data-form="pill" aria-live="off">
+              <span class="hud-fps"><span id="hud-val">62</span><small>FPS</small></span>
+              <span class="hud-spark" id="hud-spark"><svg class="spark" viewBox="0 0 64 20" aria-hidden="true"><line x1="0" y1="13.2" x2="64" y2="13.2" stroke="currentColor" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="2.5 2.5"/><path d="M0.0,8.4 L3.8,6.8 L7.5,10.0 L11.3,8.4 L15.1,11.6 L18.8,10.0 L22.6,8.4 L26.4,10.0 L30.1,11.6 L33.9,10.0 L37.6,10.0 L41.4,11.6 L45.2,8.4 L48.9,10.0 L52.7,11.6 L56.5,10.0 L60.2,10.0 L64.0,10.0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="hud-metrics">
+                <span id="hud-temp">37.7°C</span>
+                <span class="hud-sep" aria-hidden="true">·</span>
+                <span id="hud-power">−4.2 W</span>
+              </span>
+            </div>
+            <span class="hud-badge" id="hud-badge">精准 · 帧呈现时间</span>
+          </div>
+
+          <div class="style-bar">
+            <span class="style-label">悬浮窗形态</span>
+            <div class="style-pills" role="group" aria-label="悬浮窗形态">
+              <button type="button" data-form="pill" aria-pressed="true">药丸底框</button>
+              <button type="button" data-form="vertical" aria-pressed="false">竖排</button>
+              <button type="button" data-form="frameless" aria-pressed="false">无底框</button>
+            </div>
+          </div>
+
+          <fieldset class="modes">
+            <legend>四种状态，如实标注来源</legend>
+            <label class="mode-row" data-state="ok">
+              <input type="radio" name="scenario" value="0" checked>
+              <span class="mode-name">中画质 · 60 帧目标</span>
+              <span class="mode-meta">精准 · 本机无线调试</span>
+              <span class="mode-val">62 <em>FPS</em></span>
+            </label>
+            <label class="mode-row" data-state="warm">
+              <input type="radio" name="scenario" value="1">
+              <span class="mode-name">高画质 · 60 帧目标</span>
+              <span class="mode-meta">精准 · 本机无线调试</span>
+              <span class="mode-val">55 <em>FPS</em></span>
+            </label>
+            <label class="mode-row" data-state="quick">
+              <input type="radio" name="scenario" value="2">
+              <span class="mode-name">快速模式 · 画面估算</span>
+              <span class="mode-meta">屏幕共享 · 标记 ≈</span>
+              <span class="mode-val">≈58 <em>FPS</em></span>
+            </label>
+            <label class="mode-row" data-state="missing">
+              <input type="radio" name="scenario" value="3">
+              <span class="mode-name">加载画面 / 暂停</span>
+              <span class="mode-meta">留空显示 —，绝不用 Hz 填</span>
+              <span class="mode-val">— <em>FPS</em></span>
+            </label>
+          </fieldset>
+          <p class="verdict" id="verdict">稳定在 62 FPS 左右，电池温升和放电功率都更温和。</p>
+          <p class="sr-only" id="said" aria-live="polite"></p>
+          <p class="fine">游戏画面与读数均为示例，用于演示 FrameLab 如何区分各监测来源。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screens wrap" aria-labelledby="screens-title">
+      <h2 id="screens-title"><span class="nowrap">边玩边看，</span><span class="nowrap">打完细看。</span></h2>
+      <div class="shots">
+        <figure class="shot">
+          <div class="shot-frame"><img src="/assets/img/framelab/zh/home.webp" width="720" height="1541" loading="lazy" alt="FrameLab 监测首页：已选定游戏，显示悬浮窗预览、启动按钮、上一局摘要，以及快速、精准、Shizuku 三种模式"></div>
+          <h3>一键启动，无需电脑</h3>
+          <p>可选快速屏幕共享、内置无线调试或 Shizuku。启动前自动重查权限，只补缺失项。</p>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="/assets/img/framelab/zh/hud.webp" width="720" height="1541" loading="lazy" alt="FrameLab 浮窗编辑器：游戏背景预览上方叠加悬浮窗，支持药丸、无底框、横排、竖排、实时帧率折线图开关与配色方案"></div>
+          <h3>避开操作按键</h3>
+          <p>免费调整字号、透明度与预设位置。可看广告体验 6 小时无底框/竖排/配色样式，Pro 解锁实时折线图与多套预设。</p>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="/assets/img/framelab/zh/history.webp" width="720" height="1541" loading="lazy" alt="FrameLab 局后报告：展示 10 分钟对局的中位 FPS 63.0、峰值温度 37.7°C、平均净功率 -4.2 W 以及帧率、温度、功率对齐曲线"></div>
+          <h3>一眼看清发热掉帧</h3>
+          <p>每秒对齐的帧率、电池温度与整机净功率曲线，直观对比每局前段与后段表现。</p>
+        </figure>
+      </div>
+      <p class="fine">核心监测与局后报告免费不限时。截图均为示例数据。</p>
+    </section>
+
+    <section class="compare-band" aria-labelledby="compare-title">
+      <div class="compare-in wrap">
+        <div class="compare-copy">
+          <h2 id="compare-title"><span class="nowrap">中画质还是高画质？</span><span class="nowrap">用数据比。</span></h2>
+          <p>拔掉充电线，用同一监测方式各跑 10 分钟，开局电池温差控制在 2°C 以内。FrameLab 把两条曲线放在同一坐标上，统计跌破目标帧率的占比，给出更清晰的选档参考。</p>
+          <p class="fine">首次有效画质对比免费。图中为 60 FPS 目标示例数据。</p>
+        </div>
+
+        <figure class="cmp-card" id="cmp-card">
+          <div class="cmp-heads">
+            <div class="cmp-stat">
+              <span class="label"><i class="dot" aria-hidden="true"></i>中画质</span>
+              <b>62.0<small>FPS</small></b>
+              <span class="meta">98% 时间 ≥ 60 FPS</span>
+            </div>
+            <div class="cmp-stat">
+              <span class="label"><i class="dot dashed" aria-hidden="true"></i>高画质</span>
+              <b>55.0<small>FPS</small></b>
+              <span class="meta">58% 时间 ≥ 60 FPS</span>
+            </div>
+          </div>
+          <svg class="cmp-svg" viewBox="0 0 640 220" role="img" aria-label="两条 10 分钟帧率曲线与 60 FPS 目标线对比：中画质稳定在 60 到 65 FPS，高画质逐步下降到 53 到 55 FPS。"><line class="cmp-grid" x1="14" y1="44.1" x2="626" y2="44.1"/><line class="cmp-floor" x1="14" y1="87.6" x2="626" y2="87.6"/><line class="cmp-grid" x1="14" y1="131.1" x2="626" y2="131.1"/><line class="cmp-grid" x1="14" y1="174.6" x2="626" y2="174.6"/><text class="cmp-axis" x="14" y="81.6">60 FPS</text><path class="cmp-line high" d="M14.0,61.5 L50.0,70.2 L86.0,78.9 L122.0,87.6 L158.0,96.3 L194.0,105.0 L230.0,113.7 L266.0,122.4 L302.0,131.1 L338.0,131.1 L374.0,139.8 L410.0,131.1 L446.0,139.8 L482.0,148.5 L518.0,131.1 L554.0,139.8 L590.0,139.8 L626.0,148.5"/><path class="cmp-line med" d="M14.0,52.8 L50.0,44.1 L86.0,61.5 L122.0,52.8 L158.0,70.2 L194.0,61.5 L230.0,70.2 L266.0,61.5 L302.0,78.9 L338.0,70.2 L374.0,70.2 L410.0,78.9 L446.0,61.5 L482.0,70.2 L518.0,78.9 L554.0,70.2 L590.0,87.6 L626.0,70.2" pathLength="1"/><text class="cmp-axis" x="14" y="214">0 分钟</text><text class="cmp-axis" x="320.0" y="214" text-anchor="middle">5 分钟</text><text class="cmp-axis" x="626" y="214" text-anchor="end">10 分钟</text></svg>
+          <dl class="cmp-facts">
+            <div><dt>目标下限</dt><dd>60 FPS</dd></div>
+            <div><dt>电池温升（中 / 高）</dt><dd>+2.4°C / +4.3°C</dd></div>
+            <div><dt>平均净功率</dt><dd>−4.2 W / −5.8 W</dd></div>
+          </dl>
+          <figcaption class="sr-only">60 FPS 目标下限示例对比：中画质平均 62.0 FPS，98% 秒数达标，温升 +2.4°C；高画质平均 55.0 FPS，58% 秒数达标，温升 +4.3°C。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="also wrap" aria-labelledby="also-title">
+      <h2 id="also-title">为真实对局设计。</h2>
+      <ul class="also-list">
+        <li><h3>三种免 Root 方式</h3><p>快速屏幕共享（≈ FPS）、内置本机无线调试，或已有 Shizuku 授权，全程在手机本地运行。</p></li>
+        <li><h3>30 秒实时折线图</h3><p>Pro 在悬浮窗内加入实时 FPS 折线图，遇到缺数处如实断开，不连成假曲线。</p></li>
+        <li><h3>只记录与分享卡</h3><p>想留出完整画面？关闭悬浮窗照常记录。支持免费导出脱敏结果分享卡。</p></li>
+        <li><h3>电池温度与净功率</h3><p>显示电池温度与整机电池侧净功率（放电为负），并支持可选的升温提醒。</p></li>
+      </ul>
+    </section>
+
+    <section class="honest wrap" aria-labelledby="honest-title">
+      <h2 id="honest-title">不编造假帧率。</h2>
+      <div class="honest-copy">
+        <ul class="nots">
+          <li>绝不拿 90 Hz / 120 Hz 屏幕刷新率冒充游戏 FPS。</li>
+          <li>拿不到有效帧数据时不猜测、不填零。</li>
+          <li>不修改游戏、不注入代码、无需 Root。</li>
+          <li>不保存也不上传共享画面与配对码。</li>
+        </ul>
+        <p>功率读数为整机电池侧净功率（放电为负、充入为正），不归为单个游戏耗电。自 1.3.1（18）起，FrameLab 不再包含任何 LGPL 或 GPL 组件，完整第三方许可声明见应用内“设置”。</p>
+      </div>
+      <div class="pro">
+        <h3>核心监测始终免费。</h3>
+        <p>不限每日时长，不做订阅。局后报告、脱敏分享卡和首次有效画质对比均免费。可自愿看 1 个广告体验 6 小时进阶浮窗样式或解锁 1 次额外对比；Pro 一次性永久买断，解锁实时帧率折线图、按游戏与横竖屏预设、无限对比、多局趋势和 CSV 导出。</p>
+        <p class="beta-pill"><i class="beta-dot" aria-hidden="true"></i><span>Google Play 封闭测试中</span></p>
+      </div>
+    </section>
+
+    <section class="more wrap" aria-labelledby="more-title">
+      <h2 id="more-title">更多应用</h2>
+      <ul class="apps">
+        <li class="app" id="cooldown">
+          <img src="/assets/img/icon-cooldown.webp" width="160" height="160" loading="lazy" alt="">
+          <div>
+            <h3><a href="/zh/">Cooldown</a></h3>
+            <p class="kind">手机温度监测</p>
+            <p class="what">查看电池温度，手机过热时收到提醒，并找出是什么让它发热。</p>
+            <a class="go" href="https://play.google.com/store/apps/details?id=com.harley.cooldown&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dframelab%26utm_campaign%3Dmore_apps">在 Google Play 下载<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+          </div>
+        </li>
+        <li class="app" id="wattlab">
+          <img src="/assets/img/icon-wattlab.webp" width="160" height="160" loading="lazy" alt="">
+          <div>
+            <h3><a href="/wattlab/zh/">Wattlab</a></h3>
+            <p class="kind">充电速度测试</p>
+            <p class="what">查看真正进入电池的功率，找出充电慢的原因，并给你的充电器和数据线排个名。</p>
+            <a class="go" href="https://play.google.com/store/apps/details?id=com.harley.wattlab&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dframelab%26utm_campaign%3Dmore_apps">在 Google Play 下载<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+          </div>
+        </li>
+        <li class="app" id="somna">
+          <img src="/assets/img/icon-somna.webp" width="160" height="160" loading="lazy" alt="">
+          <div>
+            <h3><a href="/somna/zh/">Somna</a></h3>
+            <p class="kind">睡眠日记与 CBT-I</p>
+            <p class="what">一款睡眠日记，附带基于失眠认知行为疗法的 6 周课程。</p>
+            <a class="go" href="https://play.google.com/store/apps/details?id=com.harley.somna&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dframelab%26utm_campaign%3Dmore_apps">在 Google Play 下载<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+          </div>
+        </li>
+        <li class="app" id="pipit">
+          <img src="/assets/img/icon-pipit.webp" width="160" height="160" loading="lazy" alt="">
+          <div>
+            <h3><a href="/pipit/zh/">Pipit</a></h3>
+            <p class="kind">照片压缩到指定 KB</p>
+            <p class="what">把照片和签名调整到表单要求的精确大小，比如 20 KB、50 KB 或 100 KB。</p>
+            <a class="go" href="https://play.google.com/store/apps/details?id=com.harley.pipit&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dframelab%26utm_campaign%3Dmore_apps">在 Google Play 下载<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+          </div>
+        </li>
+        <li class="app" id="angora">
+          <img src="/assets/img/icon-angora.webp" width="160" height="160" loading="lazy" alt="">
+          <div>
+            <h3><a href="/angora/zh/">Angora</a></h3>
+            <p class="kind">重复文件查找</p>
+            <p class="what">找出重复文件和大文件，看清存储空间被什么占用，安全地释放空间。你确认之前不会删除任何文件。</p>
+            <a class="go" href="https://play.google.com/store/apps/details?id=com.harley.angora&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dframelab%26utm_campaign%3Dmore_apps">在 Google Play 下载<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p><b>联系</b><a href="mailto:tamariskx@gmail.com">tamariskx@gmail.com</a></p>
+    <p><b>隐私政策</b><a href="/cooldown-website/privacy.html">Cooldown</a>, <a href="/wattlab-website/privacy.html">Wattlab</a>, <a href="/framelab/privacy.html">FrameLab</a>, <a href="/somna-website/privacy.html">Somna</a>, <a href="/pipit-website/privacy.html">Pipit</a>, <a href="/angora-website/privacy.html">Angora</a></p>
+    <p class="fine">Google Play 和 Google Play 徽标是 Google LLC 的商标。</p>
+  </footer>
+
+  <script>
+    (() => {
+      const bench = document.getElementById("bench");
+      const hud = document.getElementById("hud");
+      const val = document.getElementById("hud-val");
+      const spark = document.getElementById("hud-spark");
+      const temp = document.getElementById("hud-temp");
+      const power = document.getElementById("hud-power");
+      const badge = document.getElementById("hud-badge");
+      const verdict = document.getElementById("verdict");
+      const said = document.getElementById("said");
+      const scenarios = JSON.parse(bench.dataset.scenarios);
+      const inputs = [...bench.querySelectorAll('input[name="scenario"]')];
+      const styleButtons = [...bench.querySelectorAll(".style-pills button")];
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+      const show = (i) => {
+        const s = scenarios[i];
+        bench.dataset.state = s.state;
+        val.textContent = s.prefix + s.fps;
+        spark.innerHTML = s.spark;
+        temp.textContent = s.temp;
+        power.textContent = s.power;
+        badge.textContent = s.badge;
+        verdict.textContent = s.note;
+      };
+
+      let auto = !reduce.matches, held = false, seen = false, current = 0;
+      for (const input of inputs) {
+        input.addEventListener("change", () => {
+          auto = false;
+          current = Number(input.value);
+          show(current);
+          said.textContent = scenarios[current].said;
+        });
+      }
+      for (const btn of styleButtons) {
+        btn.addEventListener("click", () => {
+          hud.dataset.form = btn.dataset.form;
+          for (const b of styleButtons) b.setAttribute("aria-pressed", String(b === btn));
+        });
+      }
+      bench.addEventListener("pointerenter", () => { held = true; });
+      bench.addEventListener("pointerleave", () => { held = false; });
+      bench.addEventListener("focusin", () => { held = true; });
+      bench.addEventListener("focusout", () => { held = false; });
+
+      setInterval(() => {
+        if (!auto || held || !seen || document.hidden) return;
+        current = (current + 1) % scenarios.length;
+        inputs[current].checked = true;
+        show(current);
+      }, 4200);
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => { seen = entries[0].isIntersecting; }, { threshold: 0.35 }).observe(bench);
+      }
+    })();
+
+    (() => {
+      const card = document.getElementById("cmp-card");
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      card.classList.add("wait");
+      new IntersectionObserver((entries, observer) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        card.classList.remove("wait");
+      }, { threshold: 0.4 }).observe(card);
+    })();
+
+    (() => {
+      // Picking a language remembers it, so the English page stops sending this browser to its own language.
+      for (const link of document.querySelectorAll("a[data-lang]")) {
+        link.addEventListener("click", () => { try { localStorage.setItem("lang", link.dataset.lang); } catch (e) {} });
+      }
+      // The menu closes on Escape or a click outside it.
+      const menu = document.querySelector(".lang-menu");
+      document.addEventListener("click", (event) => { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -825,9 +825,9 @@ html:not(.js) .zone-names button { pointer-events: none; }
   .app img { width: 4rem; height: 4rem; border-radius: 15px; }
 }
 
-/* Wide screens: all four apps in one row, each icon above its text. */
+/* Wide screens: all five other apps in one row, each icon above its text. */
 @media (min-width: 1440px) {
-  .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .apps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .app { grid-template-columns: minmax(0, 1fr); row-gap: 18px; align-content: start; }
 }
 

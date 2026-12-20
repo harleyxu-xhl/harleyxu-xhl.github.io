@@ -70,6 +70,7 @@
  "pro_body": "Pro adalah pembelian sekali bayar, bukan langganan. Pro menghapus iklan dan menambahkan analisis suhu, sinyal risiko panas yang terperinci, batas peringatan khusus, tema warna, dan widget transparan.",
  "more_title": "Aplikasi lainnya",
  "get_it": "Dapatkan di Google Play",
+ "closed_testing": "Dalam uji tertutup",
  "angora": {
   "kind": "Pencari file duplikat",
   "what": "Temukan file duplikat dan file besar, lihat apa yang memenuhi penyimpanan Anda, dan kosongkan ruang dengan aman. Tidak ada yang dihapus sebelum Anda konfirmasi."
@@ -85,6 +86,10 @@
  "wattlab": {
   "kind": "Tes kecepatan pengisian daya",
   "what": "Lihat watt sebenarnya yang masuk ke baterai, cari tahu kenapa pengisian daya lambat, dan bandingkan charger serta kabel Anda."
+ },
+ "framelab": {
+  "kind": "Monitor FPS game",
+  "what": "Pantau FPS game asli, suhu baterai, dan daya bersih dalam overlay mengambang tanpa root atau PC."
  },
  "privacy": "Privasi",
  "trademark": "Google Play dan logo Google Play adalah merek dagang Google LLC."

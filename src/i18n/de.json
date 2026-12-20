@@ -70,6 +70,7 @@
  "pro_body": "Pro ist ein Einmalkauf, kein Abo. Es entfernt die Werbung und bringt den Temperaturverlauf, detaillierte Signale zum Hitzerisiko, einen eigenen Warnwert, Farbthemen und transparente Widgets.",
  "more_title": "Weitere Apps",
  "get_it": "Bei Google Play herunterladen",
+ "closed_testing": "Im geschlossenen Test",
  "angora": {
   "kind": "Doppelte Dateien finden",
   "what": "Finde doppelte und große Dateien, sieh, was deinen Speicher füllt, und schaffe sicher Platz. Gelöscht wird erst, wenn du bestätigst."
@@ -85,6 +86,10 @@
  "wattlab": {
   "kind": "Ladegeschwindigkeit testen",
   "what": "Sieh die echten Watt, die in deinen Akku fließen, finde heraus, warum ein Ladevorgang langsam ist, und vergleiche deine Ladegeräte und Kabel."
+ },
+ "framelab": {
+  "kind": "Spiel-FPS-Monitor",
+  "what": "Echte Spiel-FPS, Akkutemperatur und Nettoleistung im schwebenden Overlay – ohne Root oder PC."
  },
  "privacy": "Datenschutz",
  "trademark": "Google Play und das Google Play-Logo sind Marken von Google LLC."

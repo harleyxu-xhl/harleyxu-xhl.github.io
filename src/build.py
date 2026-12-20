@@ -44,6 +44,7 @@ def load_module(name, path):
     return mod
 
 wattlab_parts = load_module('wattlab_parts', SRC / 'wattlab/parts.py')
+framelab_parts = load_module('framelab_parts', SRC / 'framelab/parts.py')
 somna_parts = load_module('somna_parts', SRC / 'somna/parts.py')
 pipit_parts = load_module('pipit_parts', SRC / 'pipit/parts.py')
 angora_parts = load_module('angora_parts', SRC / 'angora/parts.py')
@@ -51,17 +52,17 @@ angora_parts = load_module('angora_parts', SRC / 'angora/parts.py')
 # code: (html lang, hreflang, og:locale, name in its own language, decimal comma, Cooldown's Play download count)
 # The count mirrors Google Play's public figure in Play's own wording; update every language when Play moves on.
 LANGS = {
-    'en': ('en', 'en', 'en_US', 'English', False, '50K+'),
-    'de': ('de', 'de', 'de_DE', 'Deutsch', True, '50.000+'),
-    'es': ('es-419', 'es', 'es_LA', 'Español', True, '50 mil+'),
-    'fr': ('fr', 'fr', 'fr_FR', 'Français', True, '50 k+'),
-    'hi': ('hi', 'hi', 'hi_IN', 'हिन्दी', False, '50 हज़ार+'),
-    'id': ('id', 'id', 'id_ID', 'Bahasa Indonesia', True, '50 rb+'),
-    'it': ('it', 'it', 'it_IT', 'Italiano', True, '50.000+'),
-    'ja': ('ja', 'ja', 'ja_JP', '日本語', False, '5万+'),
-    'ko': ('ko', 'ko', 'ko_KR', '한국어', False, '5만+'),
-    'pt': ('pt-BR', 'pt', 'pt_BR', 'Português', True, '50 mil+'),
-    'zh': ('zh-Hans', 'zh-Hans', 'zh_CN', '简体中文', False, '5万+'),
+    'en': ('en', 'en', 'en_US', 'English', False, '100K+'),
+    'de': ('de', 'de', 'de_DE', 'Deutsch', True, '100.000+'),
+    'es': ('es-419', 'es', 'es_LA', 'Español', True, '100 mil+'),
+    'fr': ('fr', 'fr', 'fr_FR', 'Français', True, '100 k+'),
+    'hi': ('hi', 'hi', 'hi_IN', 'हिन्दी', False, '1 लाख+'),
+    'id': ('id', 'id', 'id_ID', 'Bahasa Indonesia', True, '100 rb+'),
+    'it': ('it', 'it', 'it_IT', 'Italiano', True, '100.000+'),
+    'ja': ('ja', 'ja', 'ja_JP', '日本語', False, '10万+'),
+    'ko': ('ko', 'ko', 'ko_KR', '한국어', False, '10만+'),
+    'pt': ('pt-BR', 'pt', 'pt_BR', 'Português', True, '100 mil+'),
+    'zh': ('zh-Hans', 'zh-Hans', 'zh_CN', '简体中文', False, '10万+'),
 }
 TEMPS = {'t_hero': 30.9, 't_alert': 42.3, 'threshold': 42, 'w1': 28.0, 'w2': 38.4, 'min': 27.9, 'max': 42.2, 'avg': 34.8}
 # The temperature scale: the app's four levels (TemperatureLevel.kt), and the reading each level's button jumps to.
@@ -70,15 +71,18 @@ LEVEL_READINGS = (TEMPS['t_hero'], TEMPS['w2'], TEMPS['t_alert'], 46.8)
 RISK_SCORE = 83   # the score on the heat risk card that render_screens.py draws
 
 # The apps in the order they appear everywhere: the top line, the other apps' cards and the privacy links.
-APPS = {'cooldown': 'Cooldown', 'wattlab': 'Wattlab', 'somna': 'Somna', 'pipit': 'Pipit', 'angora': 'Angora'}
+APPS = {'cooldown': 'Cooldown', 'wattlab': 'Wattlab', 'framelab': 'FrameLab', 'somna': 'Somna', 'pipit': 'Pipit', 'angora': 'Angora'}
 # Apps with a page of their own: the languages it is built in and the directory it lives in ('' is the site root).
 PAGES = {
     'cooldown': {'langs': list(LANGS), 'dir': ''},
     'wattlab': {'langs': ['en', 'zh'], 'dir': 'wattlab/'},
+    'framelab': {'langs': ['en', 'zh'], 'dir': 'framelab/'},
     'somna': {'langs': ['en', 'zh'], 'dir': 'somna/'},
     'pipit': {'langs': ['en', 'zh'], 'dir': 'pipit/'},
     'angora': {'langs': ['en', 'zh'], 'dir': 'angora/'},
 }
+PRIVACY_PATHS = {'framelab': '/framelab/privacy.html'}
+CLOSED_TESTING = {'framelab'}
 
 PLAY = 'https://play.google.com/store/apps/details?id=com.harley.{app}&amp;referrer=utm_source%3Dwebsite%26utm_medium%3D{medium}%26utm_campaign%3D{campaign}'
 
@@ -238,20 +242,27 @@ def more_apps(app, code, text, medium):
         if other == app:
             continue
         title = f'<a href="{path(other, code)}">{name}</a>' if other in PAGES else name
+        if other in CLOSED_TESTING:
+            link = f'<a class="go" href="{path(other, code)}">{text["closed_testing"]}{ARROW}</a>'
+        else:
+            link = f'<a class="go" href="{play(other, medium, "more_apps")}">{text["get_it"]}{ARROW}</a>'
         cards.append(f'''        <li class="app" id="{other}">
           <img src="/assets/img/icon-{other}.webp" width="160" height="160" loading="lazy" alt="">
           <div>
             <h3>{title}</h3>
             <p class="kind">{text[other]['kind']}</p>
             <p class="what">{text[other]['what']}</p>
-            <a class="go" href="{play(other, medium, 'more_apps')}">{text['get_it']}{ARROW}</a>
+            {link}
           </div>
         </li>''')
     return '\n'.join(cards)
 
 
 def footer(text):
-    privacy = ', '.join(f'<a href="/{app}-website/privacy.html">{name}</a>' for app, name in APPS.items())
+    privacy = ', '.join(
+        f'<a href="{PRIVACY_PATHS.get(app, f"/{app}-website/privacy.html")}">{name}</a>'
+        for app, name in APPS.items()
+    )
     return f'''  <footer class="foot wrap">
     <p><b>{text['contact']}</b><a href="mailto:tamariskx@gmail.com">tamariskx@gmail.com</a></p>
     <p><b>{text['privacy']}</b>{privacy}</p>
@@ -400,6 +411,30 @@ def build_wattlab(site):
         write('wattlab', code, fill(template, values, f'wattlab {code}'))
 
 
+def build_framelab(site):
+    template = (SRC / 'framelab/page.html').read_text()
+    codes = PAGES['framelab']['langs']
+    own = load(SRC / 'framelab/i18n', codes, lists=('nots',))
+    for code in codes:
+        text = own[code]
+        img = '/assets/img/framelab/' if code == 'en' else f'/assets/img/framelab/{code}/'
+        scenarios = framelab_parts.scenarios_data(text)
+        values = {
+            **{k: site[code][k] for k in ('skip', 'language', 'more_title')},
+            **flatten(text),
+            **shared('framelab', code, {**site[code], **text}, 'framelab'),
+            'og_image': f'{ORIGIN}{img}og.png',
+            'img': img,
+            'play_hero': play('framelab', 'framelab', 'hero'),
+            'play_pro': play('framelab', 'framelab', 'pro'),
+            'scenarios_json': json.dumps(scenarios, ensure_ascii=False),
+            'scenario_buttons': framelab_parts.scenario_buttons(text),
+            'first_spark': scenarios[0]['spark'],
+            'compare_chart': framelab_parts.compare_chart_svg(text),
+        }
+        write('framelab', code, fill(template, values, f'framelab {code}'))
+
+
 def build_somna(site):
     template = (SRC / 'somna/page.html').read_text()
     codes = PAGES['somna']['langs']
@@ -491,6 +526,7 @@ def main():
     site = load(SRC / 'i18n', list(LANGS), lists=('levels', 'nots'))
     build_cooldown(site)
     build_wattlab(site)
+    build_framelab(site)
     build_somna(site)
     build_pipit(site)
     build_angora(site)

@@ -1,0 +1,105 @@
+{
+  "title": "FrameLab：Android 游戏帧率监测与 FPS 悬浮窗",
+  "description": "FrameLab 免 Root 免电脑，在悬浮窗中实时显示游戏真实 FPS、电池温度与整机净功率，局后回看曲线并对比画质。Google Play 封闭测试中。",
+  "og_title": "FrameLab：免 Root 查看游戏真实帧率",
+  "og_description": "实时 FPS 悬浮窗、电池温度、整机净功率与画质对比。免 Root，免电脑。",
+  "og_headline": "<span style=\"white-space:nowrap\">免 Root，</span><br><span style=\"white-space:nowrap\">看游戏真实帧率。</span>",
+  "og_free": "Google Play 封闭测试中",
+  "cta_status": "Google Play 封闭测试中",
+  "ld_description": "免 Root 免电脑的 Android 游戏帧率监测与 FPS 悬浮窗，支持电池温度、整机净功率和画质对比。",
+  "tagline": "Android 游戏帧率监测",
+  "h1": "<span class=\"nowrap\">免 Root，</span><span class=\"nowrap\">看游戏真实帧率。</span>",
+  "lede": "FrameLab 在悬浮窗中实时显示 FPS、电池温度和整机净功率，并在局后并排对比两档画质，看清哪一档在后半局依然稳得住。",
+  "badge_alt": "在 Google Play 下载 FrameLab",
+  "free_note": "免费。Pro 为一次性买断，不是订阅。需要 Android 11 或更高版本。",
+  "backdrop_alt": "竞速游戏画面示例，顶部叠加 FrameLab 悬浮窗，显示 FPS、折线图、电池温度和整机净功率",
+  "style_label": "悬浮窗形态",
+  "styles": {
+    "pill": "药丸底框",
+    "vertical": "竖排",
+    "frameless": "无底框"
+  },
+  "badges": {
+    "badge_precise": "精准 · 帧呈现时间",
+    "badge_quick": "快速 · 画面变化估算",
+    "badge_missing": "无新帧 · 显示 —"
+  },
+  "bench_title": "四种状态，如实标注来源",
+  "scenarios": {
+    "med": "中画质 · 60 帧目标",
+    "high": "高画质 · 60 帧目标",
+    "quick": "快速模式 · 画面估算",
+    "missing": "加载画面 / 暂停"
+  },
+  "scenario_meta": {
+    "med": "精准 · 本机无线调试",
+    "high": "精准 · 本机无线调试",
+    "quick": "屏幕共享 · 标记 ≈",
+    "missing": "留空显示 —，绝不用 Hz 填"
+  },
+  "notes": {
+    "note_med": "稳定在 62 FPS 左右，电池温升和放电功率都更温和。",
+    "note_high": "开局接近 60 FPS，随着电池升温，后程掉到 55 FPS 附近。",
+    "note_quick": "无需开发者选项，根据共享区域画面变化估算，标记 ≈ 以区分真实帧呈现时间。",
+    "note_missing": "拿不到有效帧数据时直接显示“—”，绝不拿屏幕刷新率或旧数值填充。"
+  },
+  "no_reading": "无读数",
+  "announce": "{label}：{fps} FPS，{temp}，{power}。{note}",
+  "bench_note": "游戏画面与读数均为示例，用于演示 FrameLab 如何区分各监测来源。",
+  "screens_title": "<span class=\"nowrap\">边玩边看，</span><span class=\"nowrap\">打完细看。</span>",
+  "shot": {
+    "home_alt": "FrameLab 监测首页：已选定游戏，显示悬浮窗预览、启动按钮、上一局摘要，以及快速、精准、Shizuku 三种模式",
+    "home_title": "一键启动，无需电脑",
+    "home_body": "可选快速屏幕共享、内置无线调试或 Shizuku。启动前自动重查权限，只补缺失项。",
+    "hud_alt": "FrameLab 浮窗编辑器：游戏背景预览上方叠加悬浮窗，支持药丸、无底框、横排、竖排、实时帧率折线图开关与配色方案",
+    "hud_title": "避开操作按键",
+    "hud_body": "免费调整字号、透明度与预设位置。可看广告体验 6 小时无底框/竖排/配色样式，Pro 解锁实时折线图与多套预设。",
+    "history_alt": "FrameLab 局后报告：展示 10 分钟对局的中位 FPS 63.0、峰值温度 37.7°C、平均净功率 -4.2 W 以及帧率、温度、功率对齐曲线",
+    "history_title": "一眼看清发热掉帧",
+    "history_body": "每秒对齐的帧率、电池温度与整机净功率曲线，直观对比每局前段与后段表现。"
+  },
+  "screens_note": "核心监测与局后报告免费不限时。截图均为示例数据。",
+  "compare_title": "<span class=\"nowrap\">中画质还是高画质？</span><span class=\"nowrap\">用数据比。</span>",
+  "compare_body": "拔掉充电线，用同一监测方式各跑 10 分钟，开局电池温差控制在 2°C 以内。FrameLab 把两条曲线放在同一坐标上，统计跌破目标帧率的占比，给出更清晰的选档参考。",
+  "compare_note": "首次有效画质对比免费。图中为 60 FPS 目标示例数据。",
+  "cmp_med_label": "中画质",
+  "cmp_med_meta": "98% 时间 ≥ 60 FPS",
+  "cmp_high_label": "高画质",
+  "cmp_high_meta": "58% 时间 ≥ 60 FPS",
+  "chart_start": "0 分钟",
+  "chart_mid": "5 分钟",
+  "chart_end": "10 分钟",
+  "cmp_chart_alt": "两条 10 分钟帧率曲线与 60 FPS 目标线对比：中画质稳定在 60 到 65 FPS，高画质逐步下降到 53 到 55 FPS。",
+  "fact_floor": "目标下限",
+  "fact_floor_val": "60 FPS",
+  "fact_temp": "电池温升（中 / 高）",
+  "fact_temp_val": "+2.4°C / +4.3°C",
+  "fact_power": "平均净功率",
+  "fact_power_val": "−4.2 W / −5.8 W",
+  "cmp_caption": "60 FPS 目标下限示例对比：中画质平均 62.0 FPS，98% 秒数达标，温升 +2.4°C；高画质平均 55.0 FPS，58% 秒数达标，温升 +4.3°C。",
+  "also_title": "为真实对局设计。",
+  "also": {
+    "modes_title": "三种免 Root 方式",
+    "modes_body": "快速屏幕共享（≈ FPS）、内置本机无线调试，或已有 Shizuku 授权，全程在手机本地运行。",
+    "graph_title": "30 秒实时折线图",
+    "graph_body": "Pro 在悬浮窗内加入实时 FPS 折线图，遇到缺数处如实断开，不连成假曲线。",
+    "record_title": "只记录与分享卡",
+    "record_body": "想留出完整画面？关闭悬浮窗照常记录。支持免费导出脱敏结果分享卡。",
+    "power_title": "电池温度与净功率",
+    "power_body": "显示电池温度与整机电池侧净功率（放电为负），并支持可选的升温提醒。"
+  },
+  "honest_title": "不编造假帧率。",
+  "nots": [
+    "绝不拿 90 Hz / 120 Hz 屏幕刷新率冒充游戏 FPS。",
+    "拿不到有效帧数据时不猜测、不填零。",
+    "不修改游戏、不注入代码、无需 Root。",
+    "不保存也不上传共享画面与配对码。"
+  ],
+  "honest_body": "功率读数为整机电池侧净功率（放电为负、充入为正），不归为单个游戏耗电。自 1.3.1（18）起，FrameLab 不再包含任何 LGPL 或 GPL 组件，完整第三方许可声明见应用内“设置”。",
+  "pro_title": "核心监测始终免费。",
+  "pro_body": "不限每日时长，不做订阅。局后报告、脱敏分享卡和首次有效画质对比均免费。可自愿看 1 个广告体验 6 小时进阶浮窗样式或解锁 1 次额外对比；Pro 一次性永久买断，解锁实时帧率折线图、按游戏与横竖屏预设、无限对比、多局趋势和 CSV 导出。",
+  "cooldown": {
+    "kind": "手机温度监测",
+    "what": "查看电池温度，手机过热时收到提醒，并找出是什么让它发热。"
+  }
+}

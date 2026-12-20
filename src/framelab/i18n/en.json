@@ -1,0 +1,105 @@
+{
+  "title": "FrameLab: game FPS meter & overlay for Android",
+  "description": "FrameLab shows real game FPS, battery temperature and whole-phone net power in a floating overlay, without root or a PC. Currently in closed testing on Google Play.",
+  "og_title": "FrameLab: real game FPS, without root",
+  "og_description": "Live FPS overlay, battery temperature, net power and graphics comparisons. No root, no PC.",
+  "og_headline": "Real game FPS, without root.",
+  "og_free": "In closed testing on Google Play",
+  "cta_status": "In closed testing on Google Play",
+  "ld_description": "Real-time game FPS counter overlay, battery temperature and whole-phone net power monitor for Android. No root or PC required.",
+  "tagline": "Game FPS monitor for Android",
+  "h1": "Real game FPS, without root.",
+  "lede": "FrameLab shows live FPS, battery temperature and whole-phone net power in a floating overlay, then compares two graphics settings to see which one holds up later in a match.",
+  "badge_alt": "Get FrameLab on Google Play",
+  "free_note": "Free. Pro is a one-time purchase, not a subscription. Requires Android 11+.",
+  "backdrop_alt": "Illustrated racing game scene with a floating FrameLab overlay showing FPS, sparkline, battery temperature and net power",
+  "style_label": "Overlay style",
+  "styles": {
+    "pill": "Pill box",
+    "vertical": "Vertical",
+    "frameless": "Frameless"
+  },
+  "badges": {
+    "badge_precise": "Precise · Frame times",
+    "badge_quick": "Quick · Screen estimate",
+    "badge_missing": "No new frames · —"
+  },
+  "bench_title": "Four states, honestly labeled",
+  "scenarios": {
+    "med": "Medium graphics · 60 target",
+    "high": "High graphics · 60 target",
+    "quick": "Quick mode · Estimate",
+    "missing": "Loading screen / paused"
+  },
+  "scenario_meta": {
+    "med": "Precise · Wireless debugging",
+    "high": "Precise · Wireless debugging",
+    "quick": "Screen share · Marked ≈",
+    "missing": "Shows dash, never Hz"
+  },
+  "notes": {
+    "note_med": "Steady near 62 FPS with modest battery rise and discharge power.",
+    "note_high": "Starts near 60 FPS, then dips around 55 FPS as battery temperature climbs.",
+    "note_quick": "Estimates visible screen changes without developer options, marked ≈ so it is never confused with exact frame times.",
+    "note_missing": "When valid frame data is unavailable, FrameLab shows a dash (—) instead of filling in screen Hz or old values."
+  },
+  "no_reading": "no reading",
+  "announce": "{label}: {fps} FPS, {temp}, {power}. {note}",
+  "bench_note": "Example gameplay and readings illustrating how FrameLab labels each source.",
+  "screens_title": "See it live, then review the match.",
+  "shot": {
+    "home_alt": "FrameLab Monitor screen showing a selected game, live overlay preview, Start FPS Engine button, last session summary and three mode choices: Quick, Precise and Shizuku",
+    "home_title": "Start in one tap, no PC",
+    "home_body": "Pick Quick screen sharing, built-in wireless debugging, or Shizuku. Re-checks permissions before starting and only asks for what is missing.",
+    "hud_alt": "FrameLab Game overlay editor showing a live preview over a game scene, Pill box, Frameless, Horizontal and Vertical forms, a live FPS sparkline toggle and color palettes",
+    "hud_title": "Keep it out of your thumbs",
+    "hud_body": "Adjust size, opacity and anchor presets for free. Try frameless, vertical and color styles for 6 hours, or unlock the live FPS sparkline and presets with Pro.",
+    "history_alt": "FrameLab History report for a 10-minute match showing median FPS 63.0, peak temperature 37.7°C, average net power -4.2 W and aligned FPS, temperature and power charts",
+    "history_title": "Spot when heat hits FPS",
+    "history_body": "Aligned per-second curves for FPS, battery temperature and whole-phone net power show early vs. late-session stability after every match."
+  },
+  "screens_note": "Core monitoring and session reports are free with no daily time limit. Screens show example data.",
+  "compare_title": "Medium or high? Test it properly.",
+  "compare_body": "Record two 10-minute unplugged runs using the same mode, with starting battery temperatures within 2°C. FrameLab puts both traces on one axis, measures how often each falls below your target, and highlights which setting holds up better.",
+  "compare_note": "First valid comparison is free. Example 60 FPS target runs.",
+  "cmp_med_label": "Medium graphics",
+  "cmp_med_meta": "98% at or above 60 FPS",
+  "cmp_high_label": "High graphics",
+  "cmp_high_meta": "58% at or above 60 FPS",
+  "chart_start": "0 min",
+  "chart_mid": "5 min",
+  "chart_end": "10 min",
+  "cmp_chart_alt": "Two 10-minute FPS lines plotted against a 60 FPS target: Medium stays around 60 to 65 FPS while High drifts down to 53 to 55 FPS.",
+  "fact_floor": "Target floor",
+  "fact_floor_val": "60 FPS",
+  "fact_temp": "Temp rise (Med / High)",
+  "fact_temp_val": "+2.4°C / +4.3°C",
+  "fact_power": "Avg net power",
+  "fact_power_val": "−4.2 W / −5.8 W",
+  "cmp_caption": "Example comparison with a 60 FPS floor: Medium averages 62.0 FPS with 98% of seconds at or above target and +2.4°C rise; High averages 55.0 FPS with 58% at or above target and +4.3°C rise.",
+  "also_title": "Built for real matches.",
+  "also": {
+    "modes_title": "Three no-root modes",
+    "modes_body": "Quick screen share (≈ FPS), built-in on-device wireless debugging, or existing Shizuku access. Everything runs locally on your phone.",
+    "graph_title": "Live 30 s sparkline",
+    "graph_body": "Pro adds a compact real-time FPS graph right in your overlay, breaking honestly wherever frames are missing.",
+    "record_title": "Record-only & share cards",
+    "record_body": "Prefer a clean screen? Turn off the overlay and review the charts later. Export anonymized share cards for free.",
+    "power_title": "Battery temp & net power",
+    "power_body": "Shows battery temperature and whole-phone net power (negative when discharging), with optional heat alerts."
+  },
+  "honest_title": "No fake FPS.",
+  "nots": [
+    "It never uses your screen's 90 Hz or 120 Hz refresh rate as game FPS.",
+    "It doesn't guess or fill zeros when frame data is missing.",
+    "It never modifies games, injects code or requires root.",
+    "It never saves or uploads shared screens or pairing codes."
+  ],
+  "honest_body": "Power readings reflect whole-phone battery net watts (negative for discharge, positive for charging), not single-game power draw. Starting with version 1.3.1 (18), FrameLab includes no LGPL or GPL components; full third-party notices live in Settings.",
+  "pro_title": "Core monitoring stays free.",
+  "pro_body": "No daily time limits and no subscriptions. Session reports, anonymized share cards and your first valid graphics comparison are free. Watch an optional ad for a 6-hour overlay style trial or one extra comparison, or buy Pro once for the live FPS sparkline, per-game and orientation presets, unlimited comparisons, multi-session trends and CSV export.",
+  "cooldown": {
+    "kind": "Phone temperature monitor",
+    "what": "See your battery temperature, get an alert when your phone overheats, and find out what is heating it up."
+  }
+}

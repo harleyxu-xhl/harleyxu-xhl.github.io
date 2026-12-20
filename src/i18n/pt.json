@@ -70,6 +70,7 @@
  "pro_body": "O Pro é uma compra única, não uma assinatura. Ele remove os anúncios e adiciona a análise de temperatura, sinais detalhados do risco de calor, limite de alerta personalizado, temas de cores e widgets transparentes.",
  "more_title": "Mais apps",
  "get_it": "Baixe no Google Play",
+ "closed_testing": "Em teste fechado",
  "angora": {
   "kind": "Localizador de arquivos duplicados",
   "what": "Encontre arquivos duplicados e grandes, veja o que está ocupando o armazenamento e libere espaço com segurança: nada é apagado sem a sua confirmação."
@@ -85,6 +86,10 @@
  "wattlab": {
   "kind": "Teste de velocidade de carregamento",
   "what": "Veja os watts reais que entram na bateria, descubra por que uma carga está lenta e compare seus carregadores e cabos."
+ },
+ "framelab": {
+  "kind": "Monitor de FPS para jogos",
+  "what": "Acompanhe FPS reais, temperatura da bateria e potência líquida em um overlay flutuante, sem root nem PC."
  },
  "privacy": "Privacidade",
  "trademark": "Google Play e o logotipo do Google Play são marcas da Google LLC."

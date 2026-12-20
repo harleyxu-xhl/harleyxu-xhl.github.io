@@ -19,7 +19,12 @@
  "hero_alt": "Cooldown overview: the battery is at {t_hero}, status Normal, with Low-temperature mode and heat alerts turned on",
  "heat_title": "How hot is too hot?",
  "heat_body": "Phones warm up when they charge, stream or run games, and some warmth is normal. Cooldown puts every battery reading on one scale, and alerts you when it reaches your alert threshold, {threshold} by default.",
- "levels": ["Normal", "Warm", "Overheated", "Critical"],
+ "levels": [
+  "Normal",
+  "Warm",
+  "Overheated",
+  "Critical"
+ ],
  "scale_label": "Battery temperature",
  "scale_hint": "Drag the needle or tap a level to see what Cooldown would say.",
  "notice_label": "Example Cooldown heat alert",
@@ -48,7 +53,12 @@
  "next": "Next reviews",
  "reviews_label": "Reviews",
  "stars": "5 out of 5 stars",
- "months": {"2026-08": "Aug 2026", "2026-09": "Sep 2026", "2026-10": "Oct 2026", "2026-11": "Nov 2026"},
+ "months": {
+  "2026-08": "Aug 2026",
+  "2026-09": "Sep 2026",
+  "2026-10": "Oct 2026",
+  "2026-11": "Nov 2026"
+ },
  "honest_title": "No fake cooling.",
  "nots": [
   "It doesn't claim to cool your phone instantly.",
@@ -60,10 +70,27 @@
  "pro_body": "Pro is a one-time purchase, not a subscription. It removes ads and adds temperature insights, detailed heat-risk signals, a custom alert threshold, color themes and transparent widgets.",
  "more_title": "More apps",
  "get_it": "Get it on Google Play",
- "angora": {"kind": "Duplicate file finder", "what": "Find duplicate and large files, see what fills your storage, and free up space safely, with nothing deleted until you confirm."},
- "pipit": {"kind": "Photo resizer in KB", "what": "Resize photos and signatures to the exact file size a form asks for, like 20 KB, 50 KB or 100 KB."},
- "somna": {"kind": "Sleep diary and CBT-I", "what": "A sleep diary with a 6-week program based on cognitive behavioral therapy for insomnia."},
- "wattlab": {"kind": "Charging speed test", "what": "See the real watts going into your battery, find out why a charge is slow, and rank your chargers and cables."},
+ "closed_testing": "In closed testing",
+ "angora": {
+  "kind": "Duplicate file finder",
+  "what": "Find duplicate and large files, see what fills your storage, and free up space safely, with nothing deleted until you confirm."
+ },
+ "pipit": {
+  "kind": "Photo resizer in KB",
+  "what": "Resize photos and signatures to the exact file size a form asks for, like 20 KB, 50 KB or 100 KB."
+ },
+ "somna": {
+  "kind": "Sleep diary and CBT-I",
+  "what": "A sleep diary with a 6-week program based on cognitive behavioral therapy for insomnia."
+ },
+ "wattlab": {
+  "kind": "Charging speed test",
+  "what": "See the real watts going into your battery, find out why a charge is slow, and rank your chargers and cables."
+ },
+ "framelab": {
+  "kind": "Game FPS monitor",
+  "what": "Track real game FPS, battery temperature and net power in a floating overlay, with no root or PC."
+ },
  "privacy": "Privacy",
  "trademark": "Google Play and the Google Play logo are trademarks of Google LLC."
 }

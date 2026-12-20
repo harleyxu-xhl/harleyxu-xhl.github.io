@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="{{html_lang}}" class="framelab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description|attr}}">
+  <link rel="canonical" href="{{url}}">
+{{alternates}}
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#101617">
+  <link rel="icon" href="/assets/img/framelab/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/assets/img/framelab/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/img/framelab/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FrameLab">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:locale" content="{{og_locale}}">
+  <meta property="og:title" content="{{og_title|attr}}">
+  <meta property="og:description" content="{{og_description|attr}}">
+  <meta property="og:image" content="{{og_image}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{site_css}}">
+  <link rel="stylesheet" href="{{app_css}}">
+  <script>document.documentElement.classList.add("js");</script>
+{{redirect}}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FrameLab: FPS Meter & Monitor",
+    "operatingSystem": "Android",
+    "applicationCategory": "UtilitiesApplication",
+    "inLanguage": "{{html_lang}}",
+    "description": {{ld_description|json}},
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.harley.framelab",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">{{skip}}</a>
+
+  <header class="top wrap dark">
+{{nav}}
+    <div class="top-end">
+      <details class="lang-menu">
+        <summary aria-label="{{language|attr}}: {{lang_name|attr}}">{{globe}}<span>{{lang_name}}</span></summary>
+{{lang_menu}}
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="stage dark" id="framelab" aria-labelledby="hero-title">
+      <div class="stage-in wrap">
+        <div class="hero-copy">
+          <p class="app-id">
+            <img src="/assets/img/icon-framelab.webp" width="160" height="160" alt="">
+            <span><b>FrameLab</b><small>{{tagline}}</small></span>
+          </p>
+          <h1 id="hero-title">{{h1}}</h1>
+          <p class="lede">{{lede}}</p>
+          <div class="cta">
+            <p class="beta-pill"><i class="beta-dot" aria-hidden="true"></i><span>{{cta_status}}</span></p>
+            <p class="fine">{{free_note}}</p>
+          </div>
+        </div>
+
+        <div class="bench" id="bench" data-state="ok" data-scenarios="{{scenarios_json|attr}}">
+          <div class="viewport">
+            <img src="/assets/img/framelab/game-backdrop.webp" width="1280" height="720" fetchpriority="high" alt="{{backdrop_alt|attr}}">
+            <div class="hud" id="hud" data-form="pill" aria-live="off">
+              <span class="hud-fps"><span id="hud-val">62</span><small>FPS</small></span>
+              <span class="hud-spark" id="hud-spark">{{first_spark}}</span>
+              <span class="hud-metrics">
+                <span id="hud-temp">37.7°C</span>
+                <span class="hud-sep" aria-hidden="true">·</span>
+                <span id="hud-power">−4.2 W</span>
+              </span>
+            </div>
+            <span class="hud-badge" id="hud-badge">{{badges_badge_precise}}</span>
+          </div>
+
+          <div class="style-bar">
+            <span class="style-label">{{style_label}}</span>
+            <div class="style-pills" role="group" aria-label="{{style_label|attr}}">
+              <button type="button" data-form="pill" aria-pressed="true">{{styles_pill}}</button>
+              <button type="button" data-form="vertical" aria-pressed="false">{{styles_vertical}}</button>
+              <button type="button" data-form="frameless" aria-pressed="false">{{styles_frameless}}</button>
+            </div>
+          </div>
+
+          <fieldset class="modes">
+            <legend>{{bench_title}}</legend>
+{{scenario_buttons}}
+          </fieldset>
+          <p class="verdict" id="verdict">{{notes_note_med}}</p>
+          <p class="sr-only" id="said" aria-live="polite"></p>
+          <p class="fine">{{bench_note}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="screens wrap" aria-labelledby="screens-title">
+      <h2 id="screens-title">{{screens_title}}</h2>
+      <div class="shots">
+        <figure class="shot">
+          <div class="shot-frame"><img src="{{img}}home.webp" width="720" height="1541" loading="lazy" alt="{{shot_home_alt|attr}}"></div>
+          <h3>{{shot_home_title}}</h3>
+          <p>{{shot_home_body}}</p>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="{{img}}hud.webp" width="720" height="1541" loading="lazy" alt="{{shot_hud_alt|attr}}"></div>
+          <h3>{{shot_hud_title}}</h3>
+          <p>{{shot_hud_body}}</p>
+        </figure>
+        <figure class="shot">
+          <div class="shot-frame"><img src="{{img}}history.webp" width="720" height="1541" loading="lazy" alt="{{shot_history_alt|attr}}"></div>
+          <h3>{{shot_history_title}}</h3>
+          <p>{{shot_history_body}}</p>
+        </figure>
+      </div>
+      <p class="fine">{{screens_note}}</p>
+    </section>
+
+    <section class="compare-band" aria-labelledby="compare-title">
+      <div class="compare-in wrap">
+        <div class="compare-copy">
+          <h2 id="compare-title">{{compare_title}}</h2>
+          <p>{{compare_body}}</p>
+          <p class="fine">{{compare_note}}</p>
+        </div>
+
+        <figure class="cmp-card" id="cmp-card">
+          <div class="cmp-heads">
+            <div class="cmp-stat">
+              <span class="label"><i class="dot" aria-hidden="true"></i>{{cmp_med_label}}</span>
+              <b>62.0<small>FPS</small></b>
+              <span class="meta">{{cmp_med_meta}}</span>
+            </div>
+            <div class="cmp-stat">
+              <span class="label"><i class="dot dashed" aria-hidden="true"></i>{{cmp_high_label}}</span>
+              <b>55.0<small>FPS</small></b>
+              <span class="meta">{{cmp_high_meta}}</span>
+            </div>
+          </div>
+          {{compare_chart}}
+          <dl class="cmp-facts">
+            <div><dt>{{fact_floor}}</dt><dd>{{fact_floor_val}}</dd></div>
+            <div><dt>{{fact_temp}}</dt><dd>{{fact_temp_val}}</dd></div>
+            <div><dt>{{fact_power}}</dt><dd>{{fact_power_val}}</dd></div>
+          </dl>
+          <figcaption class="sr-only">{{cmp_caption}}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="also wrap" aria-labelledby="also-title">
+      <h2 id="also-title">{{also_title}}</h2>
+      <ul class="also-list">
+        <li><h3>{{also_modes_title}}</h3><p>{{also_modes_body}}</p></li>
+        <li><h3>{{also_graph_title}}</h3><p>{{also_graph_body}}</p></li>
+        <li><h3>{{also_record_title}}</h3><p>{{also_record_body}}</p></li>
+        <li><h3>{{also_power_title}}</h3><p>{{also_power_body}}</p></li>
+      </ul>
+    </section>
+
+    <section class="honest wrap" aria-labelledby="honest-title">
+      <h2 id="honest-title">{{honest_title}}</h2>
+      <div class="honest-copy">
+        <ul class="nots">
+          <li>{{nots_0}}</li>
+          <li>{{nots_1}}</li>
+          <li>{{nots_2}}</li>
+          <li>{{nots_3}}</li>
+        </ul>
+        <p>{{honest_body}}</p>
+      </div>
+      <div class="pro">
+        <h3>{{pro_title}}</h3>
+        <p>{{pro_body}}</p>
+        <p class="beta-pill"><i class="beta-dot" aria-hidden="true"></i><span>{{cta_status}}</span></p>
+      </div>
+    </section>
+
+    <section class="more wrap" aria-labelledby="more-title">
+      <h2 id="more-title">{{more_title}}</h2>
+      <ul class="apps">
+{{more_apps}}
+      </ul>
+    </section>
+  </main>
+
+{{footer}}
+
+  <script>
+    (() => {
+      const bench = document.getElementById("bench");
+      const hud = document.getElementById("hud");
+      const val = document.getElementById("hud-val");
+      const spark = document.getElementById("hud-spark");
+      const temp = document.getElementById("hud-temp");
+      const power = document.getElementById("hud-power");
+      const badge = document.getElementById("hud-badge");
+      const verdict = document.getElementById("verdict");
+      const said = document.getElementById("said");
+      const scenarios = JSON.parse(bench.dataset.scenarios);
+      const inputs = [...bench.querySelectorAll('input[name="scenario"]')];
+      const styleButtons = [...bench.querySelectorAll(".style-pills button")];
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+      const show = (i) => {
+        const s = scenarios[i];
+        bench.dataset.state = s.state;
+        val.textContent = s.prefix + s.fps;
+        spark.innerHTML = s.spark;
+        temp.textContent = s.temp;
+        power.textContent = s.power;
+        badge.textContent = s.badge;
+        verdict.textContent = s.note;
+      };
+
+      let auto = !reduce.matches, held = false, seen = false, current = 0;
+      for (const input of inputs) {
+        input.addEventListener("change", () => {
+          auto = false;
+          current = Number(input.value);
+          show(current);
+          said.textContent = scenarios[current].said;
+        });
+      }
+      for (const btn of styleButtons) {
+        btn.addEventListener("click", () => {
+          hud.dataset.form = btn.dataset.form;
+          for (const b of styleButtons) b.setAttribute("aria-pressed", String(b === btn));
+        });
+      }
+      bench.addEventListener("pointerenter", () => { held = true; });
+      bench.addEventListener("pointerleave", () => { held = false; });
+      bench.addEventListener("focusin", () => { held = true; });
+      bench.addEventListener("focusout", () => { held = false; });
+
+      setInterval(() => {
+        if (!auto || held || !seen || document.hidden) return;
+        current = (current + 1) % scenarios.length;
+        inputs[current].checked = true;
+        show(current);
+      }, 4200);
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => { seen = entries[0].isIntersecting; }, { threshold: 0.35 }).observe(bench);
+      }
+    })();
+
+    (() => {
+      const card = document.getElementById("cmp-card");
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      card.classList.add("wait");
+      new IntersectionObserver((entries, observer) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        card.classList.remove("wait");
+      }, { threshold: 0.4 }).observe(card);
+    })();
+
+{{menu_script}}
+  </script>
+</body>
+</html>

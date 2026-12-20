@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>FrameLab OG</title>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("/assets/fonts/archivo-latin.woff2") format("woff2");
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #101617;
+      color: #eff8f6;
+      font-family: "Archivo", "Noto Sans CJK SC", system-ui, sans-serif;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      padding: 64px 72px;
+      gap: 48px;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 48%, rgba(98, 221, 193, 0.14), transparent 48%);
+      pointer-events: none;
+    }
+    .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 34px; }
+    .brand img { width: 64px; height: 64px; border-radius: 16px; outline: 1px solid rgba(239, 248, 246, 0.14); }
+    .brand b { display: block; font-size: 26px; font-weight: 600; font-stretch: 108%; line-height: 1.15; }
+    .brand small { display: block; font-size: 18px; color: #a8bbb8; }
+    h1 {
+      font-size: 74px;
+      line-height: 1.0;
+      font-weight: 600;
+      font-stretch: 112%;
+      letter-spacing: -0.032em;
+      text-wrap: balance;
+    }
+    html[lang^="zh"] h1 { font-size: 58px; line-height: 1.22; letter-spacing: 0; }
+    .free { margin-top: 30px; font-size: 22px; color: #62ddc1; font-weight: 600; }
+    .stage {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(239, 248, 246, 0.14);
+      box-shadow: 0 32px 64px -24px rgba(0, 0, 0, 0.7);
+      aspect-ratio: 16 / 10;
+    }
+    .stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hud {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(16, 22, 23, 0.86);
+      border: 1px solid rgba(98, 221, 193, 0.36);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .hud strong { color: #62ddc1; font-size: 22px; font-weight: 700; }
+    .hud .sep { color: rgba(239, 248, 246, 0.35); }
+    .hud span { color: #eff8f6; font-size: 20px; font-weight: 600; }
+    .hud svg { width: 64px; height: 22px; color: #62ddc1; display: block; }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="brand">
+      <img src="/assets/img/icon-framelab.webp" alt="">
+      <div><b>FrameLab</b><small id="tagline"></small></div>
+    </div>
+    <h1 id="h1"></h1>
+    <p class="free" id="free"></p>
+  </div>
+  <div class="stage">
+    <img src="/assets/img/framelab/game-backdrop.webp" alt="">
+    <div class="hud">
+      <strong>62 FPS</strong>
+      <svg viewBox="0 0 64 20"><line x1="0" y1="12" x2="64" y2="12" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="2.5 2.5"/><path d="M0,7 L7,5 L14,8 L21,6 L28,9 L35,7 L42,6 L49,9 L56,7 L64,7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>37.7°C</span>
+      <span class="sep">·</span>
+      <span>−4.2 W</span>
+    </div>
+  </div>
+  <script>
+    const d = window.OG;
+    document.documentElement.lang = d.lang;
+    document.getElementById('tagline').textContent = d.tagline;
+    document.getElementById('h1').innerHTML = d.h1;
+    document.getElementById('free').textContent = d.free;
+    document.fonts.ready.then(() => { document.body.dataset.ready = '1'; });
+  </script>
+</body>
+</html>
