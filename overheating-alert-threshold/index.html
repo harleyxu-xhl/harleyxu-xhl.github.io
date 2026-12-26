@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android Overheating Alert Threshold (°F / °C): Car GPS, Wireless Charging &amp; Gaming · Cooldown</title>
+  <meta name="description" content="What battery temperature threshold to set for Android overheating alerts in °F and °C: why 107.6°F (42°C) is the default, how to tune for car navigation, wireless charging, or gaming, and how to keep alerts working.">
+  <link rel="canonical" href="https://harleyxu-xhl.github.io/overheating-alert-threshold/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8fbfe" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cooldown">
+  <meta property="og:url" content="https://harleyxu-xhl.github.io/overheating-alert-threshold/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How to Set an Android Overheating Alert Threshold (°F / °C)">
+  <meta property="og:description" content="Practical Android battery temperature alert settings for car GPS mounts, wireless charging, and gaming—plus how to stop Android from silently shutting off your monitor.">
+  <meta property="og:image" content="https://harleyxu-xhl.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=6ecd0acd36b8">
+  <link rel="stylesheet" href="/assets/guide.css?v=a31f7a7139f9">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Set an Android Overheating Alert Threshold (°F / °C): Car GPS, Wireless Charging & Gaming",
+    "inLanguage": "en",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "name": "Harley (Developer of Cooldown)"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cooldown",
+      "url": "https://harleyxu-xhl.github.io/"
+    },
+    "mainEntityOfPage": "https://harleyxu-xhl.github.io/overheating-alert-threshold/"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top wrap">
+    <nav class="apps-nav" aria-label="Apps">
+      <a href="/">Cooldown</a>
+      <a href="/wattlab/">Wattlab</a>
+      <a href="/framelab/">FrameLab</a>
+      <a href="/somna/">Somna</a>
+      <a href="/pipit/">Pipit</a>
+      <a href="/angora/">Angora</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="guide-head wrap">
+      <p class="guide-crumb"><a href="/">Cooldown</a> / Guide</p>
+      <h1>How to pick the right Android overheating alert threshold (°F / °C).</h1>
+      <p class="lede">Set a temperature warning too low and it buzzes during ordinary fast charging. Set it too high and your phone is already throttling or shutting down navigation. Here is how to choose a realistic threshold for how you actually use your phone.</p>
+      <p class="guide-meta">Written by the developer of Cooldown · Updated Dec 26, 2026 · Based on Android’s standard battery thermal sensor</p>
+    </header>
+
+    <article class="guide-body wrap">
+      <section class="guide-section" aria-labelledby="default-heading">
+        <h2 id="default-heading">Why 107.6°F (42.0°C) is a sensible starting point</h2>
+        <p>Android’s built-in battery temperature sensor sits on the battery pack rather than the CPU die, so its numbers move more slowly and sit lower than SoC readings. Under everyday fast charging or light gaming at room temperature, many phones climb into the <strong>100.4°F – 107.4°F (38.0°C – 41.9°C)</strong> warm band without anything being wrong.</p>
+        <p><strong>107.6°F (42.0°C)</strong> sits right above that everyday warm range and well below the <strong>114.8°F (46.0°C)</strong> critical band. It is Cooldown’s free default alert threshold because it avoids nuisance alarms while still giving you time to unplug, dim the screen, or move the phone out of direct sun.</p>
+      </section>
+
+      <section class="guide-section" aria-labelledby="scenarios-heading">
+        <h2 id="scenarios-heading">Recommended thresholds by everyday scenario</h2>
+        <p>If your routine runs hotter or cooler than average, Cooldown Pro lets you adjust the threshold anywhere from <strong>100.4°F to 114.8°F (38.0°C to 46.0°C)</strong> in 1°F (0.5°C) steps. Use these starting ranges and tune from your own phone’s baseline:</p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Suggested alert</th>
+                <th>Why this range</th>
+                <th>First action when it fires</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="lvl lvl-warm">Overnight / wireless charging</span></td>
+                <td>102°F – 104°F<br><span class="fine">39.0°C – 40.0°C</span></td>
+                <td>Catches misaligned wireless coils, thick cases, or charging on soft bedding early before battery soak lasts hours.</td>
+                <td>Re-seat the phone on the pad, remove a thick case, or switch to a wired cable.</td>
+              </tr>
+              <tr>
+                <td><span class="lvl lvl-hot">Daily mixed use &amp; fast charging</span></td>
+                <td><strong>107.6°F</strong> (default)<br><span class="fine">42.0°C</span></td>
+                <td>Stays quiet during normal fast charging while warning you when heat starts stacking above routine warmth.</td>
+                <td>Unplug if you are using the screen heavily, or set the phone down on a hard surface.</td>
+              </tr>
+              <tr>
+                <td><span class="lvl lvl-hot">Car GPS mount / heavy 3D gaming</span></td>
+                <td>109°F – 111°F<br><span class="fine">43.0°C – 44.0°C</span></td>
+                <td>Avoids constant buzzes on warm commutes or long game sessions while still alerting before severe throttling.</td>
+                <td>Move off direct windshield sunlight, pause car charging, lower screen brightness, or aim an AC vent nearby.</td>
+              </tr>
+              <tr>
+                <td><span class="lvl lvl-hot">Never wait past</span></td>
+                <td>114.8°F+<br><span class="fine">≥ 46.0°C</span></td>
+                <td>Critical battery heat band—sustained exposure here accelerates wear and triggers hard thermal cutoffs.</td>
+                <td>Stop charging and close heavy workloads immediately until the phone cools in shade.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Ambient temperature matters: a phone that tops out at 103°F indoors in winter can pass 110°F in minutes on a summer dashboard. Check your phone’s normal reading for a day or two before lowering the alert.</p>
+      </section>
+
+      <section class="guide-section" aria-labelledby="reliable-heading">
+        <h2 id="reliable-heading">Three ways to keep Android heat alerts from stopping silently</h2>
+        <ol>
+          <li><strong>Allow notifications on Android 13+:</strong> High-temperature alerts need Android’s notification permission. If notifications are off, the monitor cannot display a warning banner when your threshold is crossed.</li>
+          <li><strong>Do not swipe the app out of Recents while monitoring:</strong> On Android, swiping an app away from the recent-apps switcher tells the system to stop its foreground service until you open the app again. Just press Home instead.</li>
+          <li><strong>Check OEM battery optimization and add a widget:</strong> Some manufacturers aggressively kill background monitors after several hours. Setting the app’s battery mode to unrestricted—and keeping a home screen temperature widget handy—makes it obvious if monitoring stopped.</li>
+        </ol>
+        <div class="guide-callout">
+          <strong>Alerts help you act early—they are not “one-tap cooling.”</strong>
+          <p>No Play Store app can force hardware fans or rewrite Android’s thermal governor without root. Real cooling still comes from cutting heat input (unplugging, dimming the screen, getting out of direct sun) as soon as the alert fires.</p>
+        </div>
+      </section>
+
+      <section class="guide-section" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related guides</h2>
+        <ul>
+          <li><a href="/charging-heat/">Phone getting hot while charging? Safe Android battery temperature bands (°F / °C)</a></li>
+          <li><a href="/wattlab/">Wattlab</a> — compare real charging watts across cables and chargers on Android</li>
+        </ul>
+      </section>
+
+      <section class="guide-cta" aria-labelledby="try-heading">
+        <h2 id="try-heading">Set your battery temperature alert with Cooldown</h2>
+        <p>Cooldown’s live battery monitor, default 107.6°F (42.0°C) overheating alert, Low-Temperature Mode, and home screen widget are free—no account, no root, and temperature readings stay on your device.</p>
+        <div class="guide-cta-row">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.harley.cooldown&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dguide%26utm_campaign%3Doverheating_alert_threshold_us"><img src="/assets/img/google-play-badge.png" width="564" height="168" alt="Get Cooldown on Google Play"></a>
+          <p class="fine">Free on Google Play · Optional one-time Pro purchase (no subscription) adds custom alert thresholds (100.4°F–114.8°F), 7-day charts, charging peaks, detailed heat-risk factors, and ad removal.</p>
+        </div>
+        <p class="guide-note">Disclosure: I built Cooldown as an independent Android developer. This guide uses a Play campaign link so I can measure whether practical setup guides help people find the app. Cooldown does not upload temperature readings or require an account.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="foot wrap">
+    <p><b>Contact</b><a href="mailto:tamariskx@gmail.com">tamariskx@gmail.com</a></p>
+    <p><b>Privacy</b><a href="/cooldown-website/privacy.html">Cooldown</a>, <a href="/wattlab-website/privacy.html">Wattlab</a>, <a href="/framelab/privacy.html">FrameLab</a>, <a href="/somna-website/privacy.html">Somna</a>, <a href="/pipit-website/privacy.html">Pipit</a>, <a href="/angora-website/privacy.html">Angora</a></p>
+    <p class="fine">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </footer>
+</body>
+</html>

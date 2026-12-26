@@ -512,6 +512,7 @@ def build_angora(site):
 
 GUIDES = [
     ('charging-heat', 'src/guides/charging-heat.html'),
+    ('overheating-alert-threshold', 'src/guides/overheating-alert-threshold.html'),
 ]
 
 
