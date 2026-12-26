@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone Hot While Charging? Safe Battery Temperature (°F / °C) &amp; What Works · Cooldown</title>
+  <meta name="description" content="Practical Android battery temperature guide in °F and °C: what is normal while fast charging, why phones heat up, why instant cooler apps cannot lower hardware heat, and how to set an overheating alert.">
+  <link rel="canonical" href="{{url}}">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8fbfe" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101820" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Cooldown">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Phone Hot While Charging? Safe Android Battery Temperatures (°F / °C)">
+  <meta property="og:description" content="How warm is too warm when charging an Android phone, what actually cools it down, and how to check live battery temperature without root.">
+  <meta property="og:image" content="{{og_image}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{site_css}}">
+  <link rel="stylesheet" href="{{guide_css}}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Phone Hot While Charging? Safe Android Battery Temperatures (°F / °C) and What Actually Works",
+    "inLanguage": "en",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "name": "Harley (Developer of Cooldown)"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cooldown",
+      "url": "https://harleyxu-xhl.github.io/"
+    },
+    "mainEntityOfPage": "{{url}}"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">{{skip}}</a>
+
+  <header class="top wrap">
+{{nav}}
+  </header>
+
+  <main id="main">
+    <header class="guide-head wrap">
+      <p class="guide-crumb"><a href="/">Cooldown</a> / Guide</p>
+      <h1>Phone getting hot while charging? What battery temperature is actually too hot.</h1>
+      <p class="lede">Some warmth during fast charging is normal. Knowing the difference between ordinary charging warmth and real thermal stress lets you stop heat early—without trusting apps that promise instant cooling.</p>
+      <p class="guide-meta">Written by the developer of Cooldown · Updated Dec 26, 2026 · Readings use Android’s standard battery thermal sensor</p>
+    </header>
+
+    <article class="guide-body wrap">
+      <section class="guide-section" aria-labelledby="scale-heading">
+        <h2 id="scale-heading">Android battery temperature scale (°F and °C)</h2>
+        <p>Android reports battery temperature directly through its system battery broadcast. These are the four bands Cooldown uses to classify battery temperature and trigger alerts:</p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Band</th>
+                <th>Battery temperature</th>
+                <th>Typical situation</th>
+                <th>What to do</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="lvl lvl-normal">Normal</span></td>
+                <td>Below 100.4°F<br><span class="fine">&lt; 38.0°C</span></td>
+                <td>Idle, everyday browsing, gentle charging at room temperature</td>
+                <td>Nothing needed. Light use is fine.</td>
+              </tr>
+              <tr>
+                <td><span class="lvl lvl-warm">Warm</span></td>
+                <td>100.4°F – 107.4°F<br><span class="fine">38.0°C – 41.9°C</span></td>
+                <td>Fast charging, wireless charging, GPS navigation, or gaming</td>
+                <td>Normal under load, but avoid stacking heavy use on top of fast charging.</td>
+              </tr>
+              <tr>
+                <td><span class="lvl lvl-hot">Overheated</span></td>
+                <td>107.6°F – 114.6°F<br><span class="fine">42.0°C – 45.9°C</span></td>
+                <td>Charging in a thick case, hot car mount, or gaming while plugged in</td>
+                <td>Unplug or pause heavy apps, take off insulating cases, lower screen brightness. Cooldown’s default alert fires at <strong>107.6°F (42.0°C)</strong>.</td>
+              </tr>
+              <tr>
+                <td><span class="lvl lvl-hot">Critical</span></td>
+                <td>114.8°F and up<br><span class="fine">≥ 46.0°C</span></td>
+                <td>Direct sunlight, stalled cooling, or sustained heavy load + charging</td>
+                <td>Stop charging and heavy use immediately and let the phone cool in shade.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">Note: Android’s battery sensor reflects the battery pack, not the exact SoC hotspot. Many phones also throttle charging speed automatically once the battery warms past roughly 100–106°F, which is why charging slows down even before an overheating warning appears.</p>
+      </section>
+
+      <section class="guide-section" aria-labelledby="why-heading">
+        <h2 id="why-heading">Why phones heat up most during charging</h2>
+        <ul>
+          <li><strong>Stacking screen + CPU load on top of fast charging:</strong> Watching video, gaming, video calls, or running GPS navigation while plugged in forces power conversion heat and processor heat into the same small enclosure.</li>
+          <li><strong>Insulating cases and soft surfaces:</strong> Charging on a bed, sofa, or inside a thick rugged case traps heat around the back glass and frame.</li>
+          <li><strong>Wireless charging and car mounts:</strong> Inductive coils lose more energy as heat than wired charging, and windshield sunlight adds ambient heat quickly.</li>
+          <li><strong>Weak cellular signal or mobile hotspot:</strong> When the modem boosts transmit power while charging, battery temperature climbs noticeably faster.</li>
+        </ul>
+      </section>
+
+      <section class="guide-section" aria-labelledby="myths-heading">
+        <h2 id="myths-heading">What “phone cooler” apps can and cannot do</h2>
+        <div class="guide-callout">
+          <strong>No Android app can physically cool your phone with one tap.</strong>
+          <p>Modern Android sandboxing prevents third-party apps from changing CPU frequencies, fan curves, or charging circuits without root. Apps that show a fan animation and claim “−8°C cooled” are not lowering hardware temperature.</p>
+        </div>
+        <p>What a transparent monitor <em>can</em> do is show the real battery temperature and Android’s thermal throttling status, warn you before temperature climbs past your chosen threshold, dim the screen automatically if you opt in, and help you spot which habits (like overnight wireless charging or car navigation) push your device hottest.</p>
+      </section>
+
+      <section class="guide-section" aria-labelledby="setup-heading">
+        <h2 id="setup-heading">How to set a reliable overheating alert on Android</h2>
+        <ol>
+          <li>Check live battery temperature in °F or °C while your phone is charging normally so you know your device’s baseline.</li>
+          <li>Turn on a high-temperature alert (default <strong>107.6°F / 42.0°C</strong>; if you want an earlier warning during fast charging, Pro lets you set any threshold between <strong>100.4°F and 114.8°F</strong>).</li>
+          <li>Keep the app out of aggressive swipe-away closing while monitoring: on Android, swiping an app out of Recents stops its foreground monitor until you reopen it.</li>
+          <li>Optionally place a home screen temperature widget so you can check battery temperature at a glance without opening the app.</li>
+        </ol>
+      </section>
+
+      <section class="guide-cta" aria-labelledby="try-heading">
+        <h2 id="try-heading">Check your phone’s real temperature with Cooldown</h2>
+        <p>Cooldown reads the battery temperature and thermal status Android already provides—no root, no account, and no fake cooling animations. Live monitoring, overheating alerts, Low-Temperature Mode, and the home screen widget are free.</p>
+        <div class="guide-cta-row">
+          <a class="play" href="{{play_guide}}"><img src="/assets/img/google-play-badge.png" width="564" height="168" alt="Get Cooldown on Google Play"></a>
+          <p class="fine">Free on Google Play · Optional one-time Pro purchase (no subscription) adds 24h/7d charts, charging peaks, heat-risk factors, custom alert threshold, and ad removal.</p>
+        </div>
+        <p class="guide-note">Disclosure: I built Cooldown as an independent Android developer. This guide links to Cooldown on Google Play with a campaign tag so I can tell whether practical guides actually help people find the app. Cooldown does not collect temperature readings or require an account. Also see <a href="/wattlab/">Wattlab</a> if you want to compare charging watts across cables and chargers.</p>
+      </section>
+    </article>
+  </main>
+
+{{footer}}
+</body>
+</html>

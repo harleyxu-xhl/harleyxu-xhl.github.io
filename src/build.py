@@ -510,12 +510,42 @@ def build_angora(site):
         write('angora', code, fill(template, values, f'angora {code}'))
 
 
+GUIDES = [
+    ('charging-heat', 'src/guides/charging-heat.html'),
+]
+
+
+def build_guides(site):
+    text = site['en']
+    guide_css = stylesheet('guide')
+    site_css = stylesheet('site')
+    for slug, rel in GUIDES:
+        template = (SITE / rel).read_text()
+        url = f'{ORIGIN}/{slug}/'
+        values = {
+            'url': url,
+            'site_css': site_css,
+            'guide_css': guide_css,
+            'og_image': f'{ORIGIN}/assets/img/og.png',
+            'skip': text['skip'],
+            'nav': nav('', 'en', text['nav_label']),
+            'footer': footer(text),
+            'play_guide': play('cooldown', 'guide', f'{slug.replace("-", "_")}_us'),
+        }
+        target = SITE / slug / 'index.html'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(fill(template, values, f'guide {slug}'))
+        print(target.relative_to(SITE))
+
+
 def sitemap():
     urls = []
     for app, page in PAGES.items():
         links = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{LANGS[c][1]}" href="{ORIGIN}{path(app, c)}"/>' for c in page['langs'])
         urls += [f'  <url>\n    <loc>{ORIGIN}{path(app, c)}</loc>\n{links}\n'
                  f'    <xhtml:link rel="alternate" hreflang="x-default" href="{ORIGIN}{path(app, "en")}"/>\n  </url>' for c in page['langs']]
+    for slug, _ in GUIDES:
+        urls.append(f'  <url>\n    <loc>{ORIGIN}/{slug}/</loc>\n  </url>')
     (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                       'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
@@ -530,6 +560,7 @@ def main():
     build_somna(site)
     build_pipit(site)
     build_angora(site)
+    build_guides(site)
     sitemap()
 
 
